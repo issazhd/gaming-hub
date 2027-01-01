@@ -6,42 +6,32 @@
         Title="Gaming Hub" WindowStyle="None" ResizeMode="NoResize" AllowDrop="True"
         Background="#0F0F0F" Foreground="{StaticResource Fg}" FontFamily="Segoe UI Variable Text, Segoe UI" UseLayoutRounding="True">
     <Window.Resources>
-        <!-- Home info cards (playtime, last played, source) -->
-        <Style x:Key="InfoCard" TargetType="Border">
-            <Setter Property="Background" Value="#DD242424" />
-            <Setter Property="BorderBrush" Value="#26FFFFFF" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="34" />
-            <Setter Property="Padding" Value="18,8" />
-            <Setter Property="Margin" Value="0,0,12,0" />
-            <Setter Property="MinWidth" Value="160" />
-        </Style>
-        <Style x:Key="InfoLabel" TargetType="TextBlock">
+        <Style x:Key="Kicker" TargetType="TextBlock">
             <Setter Property="FontSize" Value="13" />
-            <Setter Property="Foreground" Value="{StaticResource Dim}" />
-        </Style>
-        <Style x:Key="InfoValue" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="19" />
-            <Setter Property="Margin" Value="0,3,0,0" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource Ice}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
         <Style x:Key="FocusPill" TargetType="Button">
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Width" Value="108" />
-            <Setter Property="Height" Value="42" />
-            <Setter Property="FontSize" Value="19" />
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="Padding" Value="20,0" />
+            <Setter Property="Height" Value="46" />
+            <Setter Property="FontSize" Value="18" />
             <Setter Property="Foreground" Value="{StaticResource Fg}" />
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="pill" Background="Transparent" CornerRadius="23" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,4" />
+                        <Border x:Name="pill" Background="Transparent" CornerRadius="24" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="Tag"><Trigger.Value><sys:Boolean>True</sys:Boolean></Trigger.Value>
-                                <Setter Property="FontWeight" Value="Bold" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                                <Setter TargetName="pill" Property="Background" Value="{StaticResource Glass}" />
                             </Trigger>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="pill" Property="Background" Value="#595959" /></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="pill" Property="Background" Value="{StaticResource HoverSurface}" /></Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
                                 <Setter TargetName="pill" Property="Background" Value="White" />
                                 <Setter Property="Foreground" Value="#191919" />
@@ -51,6 +41,12 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+        </Style>
+        <Style x:Key="MenuGlyph" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,2,10,0" />
         </Style>
         <!-- Round controls use icon metrics independently of the top tabs. -->
         <Style x:Key="IconButton" TargetType="Button">
@@ -67,13 +63,17 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="b" CornerRadius="40" Padding="{TemplateBinding Padding}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="Transparent" Background="{TemplateBinding Background}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Border x:Name="b" CornerRadius="40" Padding="{TemplateBinding Padding}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+                            <Grid>
+                                <Border CornerRadius="40" Background="{StaticResource Glass}" Opacity="0.44" />
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#595959" /></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource HoverSurface}" /></Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
                                 <Setter TargetName="b" Property="Background" Value="White" />
+                                <Setter TargetName="b" Property="BorderBrush" Value="White" />
                                 <Setter Property="Foreground" Value="#191919" />
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -81,15 +81,29 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style x:Key="LaunchButton" TargetType="Button" BasedOn="{StaticResource IconButton}">
+            <Setter Property="Width" Value="212" />
+            <Setter Property="Height" Value="60" />
+            <Setter Property="Background" Value="{StaticResource Ice}" />
+            <Setter Property="Foreground" Value="#101119" />
+            <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="22" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="White" /></Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Foreground" Value="#071B2D" /></Trigger>
+            </Style.Triggers>
+        </Style>
         <!-- Settings building blocks: page title, subheads, row cards, toggle rows (title + grey description + switch), value rows -->
         <Style x:Key="PageTitle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="34" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Margin" Value="0,0,0,16" />
+            <Setter Property="Margin" Value="0,0,0,20" />
         </Style>
         <Style x:Key="SubHead" TargetType="TextBlock">
             <Setter Property="FontSize" Value="16" />
-            <Setter Property="Foreground" Value="{StaticResource Dim}" />
+            <Setter Property="Foreground" Value="{StaticResource Ice}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Margin" Value="4,26,0,10" />
         </Style>
         <Style x:Key="Note" TargetType="TextBlock">
@@ -124,7 +138,7 @@
                         <Border x:Name="row" Margin="2" Background="{DynamicResource ToggleSurface}" CornerRadius="10" Padding="18,8,16,8" BorderThickness="2" BorderBrush="Transparent">
                             <DockPanel>
                                 <Grid DockPanel.Dock="Right" Width="50" Height="28" VerticalAlignment="Center" Margin="20,0,0,0">
-                                    <Border x:Name="track" CornerRadius="14" Background="#454545" />
+                                    <Border x:Name="track" CornerRadius="14" Background="#445268" />
                                     <Ellipse x:Name="knob" Width="22" Height="22" Fill="#CFCFCF" HorizontalAlignment="Left" Margin="3,0" />
                                 </Grid>
                                 <StackPanel VerticalAlignment="Center">
@@ -151,35 +165,65 @@
             </Setter>
         </Style>
         <LinearGradientBrush x:Key="HeroFade" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="Black" Offset="0.78" />
+            <GradientStop Color="Black" Offset="0.60" />
             <GradientStop Color="Transparent" Offset="1" />
         </LinearGradientBrush>
         <!-- Game tile used by the Home carousel and the Library grid -->
         <Style x:Key="TileItem" TargetType="ListBoxItem">
-            <Setter Property="Background" Value="{StaticResource Card}" />
+            <Setter Property="Background" Value="Transparent" />
             <Setter Property="Foreground" Value="{StaticResource Fg}" />
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
-                        <Border x:Name="t" CornerRadius="14" BorderThickness="3" BorderBrush="Transparent" Background="{TemplateBinding Background}"
+                        <Border x:Name="t" CornerRadius="14" Padding="3" Background="{TemplateBinding Background}"
                                 RenderTransformOrigin="0.5,0.5">
                             <Border.RenderTransform><ScaleTransform /></Border.RenderTransform>
                             <Grid>
                                 <Grid.RowDefinitions><RowDefinition /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
-                                <Border CornerRadius="11" Background="{StaticResource MissingArt}" />
-                                <TextBlock Text="{Binding Initial}" FontSize="64" FontWeight="Light" Foreground="#DDDDDD"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Border x:Name="bloom" Background="{Binding Background, ElementName=poster}" Visibility="Collapsed" Opacity="0.60"
+                                        Margin="-5" CornerRadius="16" IsHitTestVisible="False">
+                                    <Border.Effect><BlurEffect Radius="18" RenderingBias="Performance" /></Border.Effect>
+                                </Border>
                                 <Border CornerRadius="11">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0.12,0" EndPoint="0.8,1">
+                                            <GradientStop Offset="0" Color="#535660" />
+                                            <GradientStop Offset="1" Color="#22242F" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                                <Viewbox Width="25" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" Opacity="0.45">
+                                    <Grid Width="40" Height="40">
+                                        <Path Data="{StaticResource HubMark}" Fill="White" />
+                                        <Path Data="{StaticResource HubMarkLight}" Fill="White" />
+                                    </Grid>
+                                </Viewbox>
+                                <TextBlock Text="{Binding Initial}" FontSize="57" FontWeight="SemiBold" Foreground="#F4F5FA"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Border x:Name="poster" CornerRadius="11">
                                     <Border.Background>
                                         <ImageBrush Stretch="UniformToFill" ImageSource="{Binding Cover, Converter={StaticResource Img}, ConverterParameter=420, IsAsync=True}" />
                                     </Border.Background>
+                                </Border>
+                                <Border x:Name="shade" Background="#32060711" CornerRadius="11" IsHitTestVisible="False" />
+                                <Border x:Name="coverRing" Margin="-5" BorderThickness="2.5" CornerRadius="16" BorderBrush="Transparent" IsHitTestVisible="False" />
+                                <Border Background="#D00C0E16" CornerRadius="12" Width="24" Height="24" Margin="6" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                        Visibility="{Binding G.Favorite, Converter={StaticResource Vis}}">
+                                    <TextBlock Text="&#xE735;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#FFE1A1" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                                 <ContentPresenter Grid.Row="1" />
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="t" Property="BorderBrush" Value="{StaticResource FocusHighlight}" /></Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="shade" Property="Opacity" Value="0" />
+                                <Setter TargetName="bloom" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="coverRing" Property="BorderBrush" Value="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=ListBox}}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="shade" Property="Opacity" Value="0" /></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="coverRing" Property="BorderBrush" Value="#70FFFFFF" /></Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="coverRing" Property="BorderBrush" Value="{StaticResource FocusHighlight}" /></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -193,7 +237,7 @@
         <!-- Modern dropdown: dark rounded box + chevron; opens a dark rounded list with a soft shadow, ✓ on the current choice -->
         <!-- Controls list / hint label: key caps (text or a drawn face-button symbol) and labels -->
         <Style x:Key="KeyCap" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource NeutralAction}" />
+            <Setter Property="Background" Value="#22FFFFFF" />
             <Setter Property="CornerRadius" Value="15" />
             <Setter Property="Padding" Value="10,4" />
             <Setter Property="MinWidth" Value="40" />
@@ -211,10 +255,10 @@
             <Setter Property="HorizontalAlignment" Value="Center" /><Setter Property="VerticalAlignment" Value="Center" />
         </Style>
         <Style x:Key="KeyLabel" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontSize" Value="15" />
             <Setter Property="Foreground" Value="{StaticResource Dim}" />
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="12,0,0,0" />
+            <Setter Property="Margin" Value="10,0,0,0" />
         </Style>
         <Style x:Key="KeyHead" TargetType="TextBlock">
             <Setter Property="FontSize" Value="19" />
@@ -223,7 +267,8 @@
         </Style>
         <Style x:Key="KeyRow" TargetType="StackPanel">
             <Setter Property="Margin" Value="0,0,0,10" />
-        </Style>        <!-- Library search: same rounded box as the dropdowns, with a search icon and a hint while empty -->
+        </Style>
+        <!-- Library search: same rounded box as the dropdowns, with a search icon and a hint while empty -->
         <Style x:Key="SearchBox" TargetType="TextBox">
             <Setter Property="Height" Value="42" />
             <Setter Property="FontSize" Value="17" />
@@ -233,17 +278,18 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
-                        <Border x:Name="box" Background="Transparent" CornerRadius="26" BorderThickness="2" BorderBrush="Transparent" Padding="14,5">
+                        <Border x:Name="box" Background="#15FFFFFF" CornerRadius="26" BorderThickness="2" BorderBrush="Transparent" Padding="14,5">
                             <DockPanel>
                                 <TextBlock x:Name="icon" DockPanel.Dock="Left" Text="&#xE721;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16"
                                            Foreground="{StaticResource Dim}" VerticalAlignment="Center" Margin="2,1,10,0" />
                                 <Grid VerticalAlignment="Center">
-                                    <TextBlock x:Name="hint" Text="{TemplateBinding Tag}" Foreground="{StaticResource Dim}" Visibility="Collapsed" IsHitTestVisible="False" />
+                                    <TextBlock x:Name="hint" FontSize="16" Text="{TemplateBinding Tag}" Foreground="{StaticResource Dim}" Visibility="Collapsed" IsHitTestVisible="False" />
                                     <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
                                 </Grid>
                             </DockPanel>
                         </Border>
                         <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="Background" Value="{StaticResource HoverSurface}" /></Trigger>
                             <Trigger Property="Text" Value=""><Setter TargetName="hint" Property="Visibility" Value="Visible" /></Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
                                 <Setter TargetName="box" Property="Background" Value="White" />
@@ -300,7 +346,7 @@
                             <Trigger Property="Background" Value="{StaticResource SettingsAction}">
                                 <Setter TargetName="arrowWell" Property="Width" Value="28" />
                                 <Setter TargetName="arrowWell" Property="Height" Value="28" />
-                                <Setter TargetName="arrowWell" Property="Background" Value="#424242" />
+                                <Setter TargetName="arrowWell" Property="Background" Value="#25344B" />
                                 <Setter TargetName="chevron" Property="FontSize" Value="14" />
                                 <Setter TargetName="chevron" Property="Foreground" Value="White" />
                             </Trigger>
@@ -358,7 +404,8 @@
         </Style>
     </Window.Resources>
 
-    <Grid>
+    <Grid x:Name="Shell">
+        <Grid.LayoutTransform><ScaleTransform /></Grid.LayoutTransform>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -367,63 +414,65 @@
 
         <!-- Cinematic hero background (two layers crossfaded from code) -->
         <Grid Grid.RowSpan="3" IsHitTestVisible="False" Background="{StaticResource ShellBackground}">
-            <!-- Each hero layer: blurred fill for ambience + the sharp art. Wide art fills the top ~70% (down to the game's
+            <!-- Each hero layer: blurred fill for ambience + the sharp art. Wide art fills the top 84% (down to the game's
                  name) and fades into the blur; tall posters stand uncropped on the right. Mode is set per image in UpdateHero. -->
             <Grid x:Name="HeroA" Opacity="0" ClipToBounds="True" RenderTransformOrigin="0.5,0.5" Visibility="{Binding IsHome, Converter={StaticResource Vis}}">
-                <Grid.RowDefinitions><RowDefinition Height="7*" /><RowDefinition Height="3*" /></Grid.RowDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="84*" /><RowDefinition Height="16*" /></Grid.RowDefinitions>
                 <Image Grid.RowSpan="2" Stretch="UniformToFill" Opacity="0.5" Margin="-80"><Image.Effect><BlurEffect Radius="60" RenderingBias="Performance" /></Image.Effect></Image>
                 <Image Stretch="UniformToFill" OpacityMask="{StaticResource HeroFade}" />
             </Grid>
             <Grid x:Name="HeroB" Opacity="0" ClipToBounds="True" RenderTransformOrigin="0.5,0.5" Visibility="{Binding IsHome, Converter={StaticResource Vis}}">
-                <Grid.RowDefinitions><RowDefinition Height="7*" /><RowDefinition Height="3*" /></Grid.RowDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="84*" /><RowDefinition Height="16*" /></Grid.RowDefinitions>
                 <Image Grid.RowSpan="2" Stretch="UniformToFill" Opacity="0.5" Margin="-80"><Image.Effect><BlurEffect Radius="60" RenderingBias="Performance" /></Image.Effect></Image>
                 <Image Stretch="UniformToFill" OpacityMask="{StaticResource HeroFade}" />
             </Grid>
-            <Rectangle Opacity="0.38" Visibility="{Binding IsHome, Converter={StaticResource Vis}}">
-                <Rectangle.Fill>
-                    <RadialGradientBrush Center="0.15,0.95" GradientOrigin="0.15,0.95" RadiusX="0.9" RadiusY="0.9">
-                        <GradientStop Color="#F7B75A" Offset="0" />
-                        <GradientStop Color="#00000000" Offset="1" />
-                    </RadialGradientBrush>
-                </Rectangle.Fill>
-            </Rectangle>
+            <Border x:Name="MissingHero" Background="{StaticResource MissingArt}" Visibility="Collapsed" />
             <Rectangle>
                 <Rectangle.Fill>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                        <GradientStop Color="#D00A101E" Offset="0" />
-                        <GradientStop Color="#420A101E" Offset="0.55" />
-                        <GradientStop Color="#140A101E" Offset="1" />
+                        <GradientStop Color="#DD07080C" Offset="0" />
+                        <GradientStop Color="#A307080C" Offset="0.40" />
+                        <GradientStop Color="#0007080C" Offset="0.78" />
                     </LinearGradientBrush>
                 </Rectangle.Fill>
             </Rectangle>
             <Rectangle>
                 <Rectangle.Fill>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Color="#990B0B0B" Offset="0" />
-                        <GradientStop Color="#000B0B0B" Offset="0.3" />
-                        <GradientStop Color="#000B0B0B" Offset="0.62" />
-                        <GradientStop Color="#F20B0B0B" Offset="1" />
+                        <GradientStop Color="#CE07080D" Offset="0" />
+                        <GradientStop Color="#8207080D" Offset="0.10" />
+                        <GradientStop Color="#0607080D" Offset="0.25" />
+                        <GradientStop Color="#2407080D" Offset="0.51" />
+                        <GradientStop Color="#D807080E" Offset="0.77" />
+                        <GradientStop Color="#FB07080E" Offset="1" />
                     </LinearGradientBrush>
                 </Rectangle.Fill>
             </Rectangle>
-            <Rectangle Fill="#640B0B0B" Visibility="{Binding IsHome, Converter={StaticResource NotVis}}" />
-            <Grid Visibility="{Binding IsHome, Converter={StaticResource NotVis}}" ClipToBounds="True">
-                <Grid.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#170E1D" Offset="0" />
-                        <GradientStop Color="#452039" Offset="0.48" />
-                        <GradientStop Color="#241020" Offset="1" />
-                    </LinearGradientBrush>
-                </Grid.Background>
-                <Rectangle Margin="-220,-100">
+            <Border x:Name="AmbientGlow" Background="{StaticResource Ice}" Opacity="0.29" Visibility="{Binding HomeHasSelection, Converter={StaticResource Vis}}">
+                <Border.OpacityMask>
+                    <RadialGradientBrush Center="0.02,0.76" GradientOrigin="0.02,0.76" RadiusX="0.58" RadiusY="0.58">
+                        <GradientStop Color="#D0FFFFFF" Offset="0" />
+                        <GradientStop Color="#40FFFFFF" Offset="0.55" />
+                        <GradientStop Color="Transparent" Offset="1" />
+                    </RadialGradientBrush>
+                </Border.OpacityMask>
+            </Border>
+            <Grid ClipToBounds="True">
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsHome}" Value="True" />
+                                    <Condition Binding="{Binding HasHomeGames}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <Rectangle Margin="-22,-8" Fill="{StaticResource Atmosphere}">
                     <Rectangle.RenderTransform><TranslateTransform /></Rectangle.RenderTransform>
-                    <Rectangle.Fill>
-                        <RadialGradientBrush Center="0.65,0.33" GradientOrigin="0.65,0.33" RadiusX="0.55" RadiusY="0.77">
-                            <GradientStop Color="#C5BF6A32" Offset="0" />
-                            <GradientStop Color="#765C294B" Offset="0.58" />
-                            <GradientStop Color="#005C294B" Offset="1" />
-                        </RadialGradientBrush>
-                    </Rectangle.Fill>
                     <Rectangle.Style>
                         <Style TargetType="Rectangle">
                             <Style.Triggers>
@@ -436,7 +485,7 @@
                                     <MultiDataTrigger.EnterActions>
                                         <BeginStoryboard Name="SettingsDrift">
                                             <Storyboard AutoReverse="True" RepeatBehavior="Forever">
-                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-170" To="170" Duration="0:0:16" AccelerationRatio="0.4" DecelerationRatio="0.4" />
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-18" To="18" Duration="0:0:24" AccelerationRatio="0.4" DecelerationRatio="0.4" />
                                             </Storyboard>
                                         </BeginStoryboard>
                                     </MultiDataTrigger.EnterActions>
@@ -446,21 +495,21 @@
                         </Style>
                     </Rectangle.Style>
                 </Rectangle>
+                <Rectangle Fill="#42060812" Visibility="{Binding IsLibrary, Converter={StaticResource Vis}}" />
             </Grid>
-            <Border x:Name="MissingHero" IsHitTestVisible="False" Background="{StaticResource MissingArt}" Visibility="Collapsed" />
         </Grid>
 
         <!-- Top bar: tab pills (left) · status widgets + power (right) -->
         <DockPanel Margin="64,24,64,0">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button x:Name="NavPower" Style="{StaticResource IconButton}" Width="42" Height="42" Background="Transparent" Content="&#xE713;" Click="OpenQuickSettings" ToolTip="Quick settings" Margin="0,0,12,0" />
-                <Border Background="Transparent" CornerRadius="8" Padding="6,3" Margin="0,0,12,0" VerticalAlignment="Center" ToolTip="Development build: test data in %LOCALAPPDATA%\GamingHub-Dev"
+                <Button x:Name="NavPower" AutomationProperties.Name="Quick menu" Style="{StaticResource IconButton}" Width="46" Height="46" Background="#17FFFFFF" Content="&#xE9E9;" Click="OpenQuickSettings" ToolTip="Quick menu" Margin="0,0,12,0" />
+                <Border Background="#263ABAE9" CornerRadius="6" Padding="8,4" Margin="0,0,12,0" VerticalAlignment="Center" ToolTip="Development build: test data in %LOCALAPPDATA%\GamingHub-Dev"
                         Visibility="{Binding IsDev, Converter={StaticResource Vis}}">
-                    <TextBlock Text="DEV" FontSize="11" FontWeight="Bold" />
+                    <TextBlock Text="DEV" Foreground="{StaticResource Ice}" FontSize="11" FontWeight="Bold" />
                 </Border>
-                <Border Background="Transparent" CornerRadius="16" Padding="14,6" Margin="0,0,22,0" VerticalAlignment="Center"
+                <Border Background="Transparent" CornerRadius="16" Padding="6,6" Margin="0,0,12,0" VerticalAlignment="Center"
                         Visibility="{Binding IsGameRunning, Converter={StaticResource Vis}}">
-                    <TextBlock MaxWidth="140" TextTrimming="CharacterEllipsis" Text="{Binding RunningName, StringFormat='▶  {0}'}" Foreground="#BEBEBE" FontSize="16" />
+                    <TextBlock MaxWidth="100" TextTrimming="CharacterEllipsis" Text="{Binding RunningName, StringFormat='▶  {0}'}" Foreground="#BEBEBE" FontSize="16" />
                 </Border>
                 <!-- Controllers: a DualSense per pad (light bar glows on the pad in charge), battery underneath -->
                 <ContentControl Content="{x:Null}" ContentTemplate="{StaticResource PadIcon}" Opacity="0.62" Margin="0,0,14,0" VerticalAlignment="Center"
@@ -498,74 +547,134 @@
                     <Path Width="33" Height="23" Stretch="Uniform" Stroke="{StaticResource Fg}" StrokeThickness="2" StrokeLineJoin="Round"
                           Data="M1,2 H47 V26 H1 Z M10,26 L7,31 M38,26 L41,31" Visibility="{Binding HostIsTv, Converter={StaticResource Vis}}" />
                 </Grid>
-                <TextBlock Text="{Binding Clock}" FontSize="20" VerticalAlignment="Center" />
+                <Border Background="#42FFFFFF" Width="1" Height="24" Margin="4,0,18,0" />
+                <TextBlock Text="{Binding Clock}" FontWeight="SemiBold" FontSize="21" VerticalAlignment="Center" />
             </StackPanel>
             <StackPanel HorizontalAlignment="Left" x:Name="TopNav" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button x:Name="NavHome" Style="{StaticResource FocusPill}" Content="Home" Tag="{Binding IsHome}" Command="{Binding ShowHomeCommand}" />
-                <Button x:Name="NavLibrary" Margin="8,0" Style="{StaticResource FocusPill}" Content="Library" Tag="{Binding IsLibrary}" Command="{Binding ShowLibraryCommand}" />
-                <Button x:Name="NavSettings" Style="{StaticResource FocusPill}" Content="Settings" Tag="{Binding IsSettings}" Command="{Binding ShowSettingsCommand}" />
+                <Grid Width="40" Height="40" Margin="0,0,22,0" ToolTip="Gaming Hub">
+                    <Path Data="{StaticResource HubMark}" Fill="White" />
+                    <Path Data="{StaticResource HubMarkLight}" Fill="{StaticResource Ice}" />
+                </Grid>
+                <Button x:Name="NavHome" Style="{StaticResource FocusPill}" Margin="0,0,4,0" AutomationProperties.Name="Home" Tag="{Binding IsHome}" Command="{Binding ShowHomeCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE80F;" />
+                        <TextBlock Text="Home" Margin="0,0,0,2" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="NavLibrary" Style="{StaticResource FocusPill}" Margin="0,0,4,0" AutomationProperties.Name="Library" Tag="{Binding IsLibrary}" Command="{Binding ShowLibraryCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE8F1;" />
+                        <TextBlock Text="Library" Margin="0,0,0,2" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="NavSettings" Style="{StaticResource FocusPill}" Margin="0,0,4,0" AutomationProperties.Name="Settings" Tag="{Binding IsSettings}" Command="{Binding ShowSettingsCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE713;" />
+                        <TextBlock Text="Settings" Margin="0,0,0,2" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </DockPanel>
 
         <!-- HOME -->
-        <Grid x:Name="HomeLayer" Grid.Row="1" Margin="64,28,64,0" Visibility="{Binding IsHome, Converter={StaticResource Vis}}">
+        <Grid x:Name="HomeLayer" Grid.Row="1" Margin="64,0,64,0" Visibility="{Binding IsHome, Converter={StaticResource Vis}}">
             <Grid.RowDefinitions>
+                <RowDefinition />
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <ListBox x:Name="Carousel" ItemsSource="{Binding HomeGames}" SelectedItem="{Binding SelectedGame}" Background="Transparent" BorderThickness="0"
-                     Height="276" ScrollViewer.HorizontalScrollBarVisibility="Hidden" ScrollViewer.VerticalScrollBarVisibility="Disabled"
+            <StackPanel VerticalAlignment="Center" Visibility="{Binding HasHomeGames, Converter={StaticResource NotVis}}">
+                <TextBlock Text="Make Home yours" FontSize="50" FontWeight="SemiBold" />
+                <TextBlock Text="Choose a game in your library and select Add to Home." FontSize="20" Foreground="{StaticResource Dim}" Margin="0,8,0,28" />
+                <Button x:Name="BrowseLibrary" Content="Open Library" Style="{StaticResource LaunchButton}" HorizontalAlignment="Left" Command="{Binding ShowLibraryCommand}" />
+            </StackPanel>
+            <StackPanel x:Name="HomeDetails" VerticalAlignment="Bottom" Margin="0,0,0,40" Visibility="{Binding HomeHasSelection, Converter={StaticResource Vis}}">
+                <StackPanel.RenderTransform><TranslateTransform /></StackPanel.RenderTransform>
+                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" MaxHeight="{DynamicResource TitleHeight}" Margin="-4,0,0,12">
+                    <TextBlock Text="{Binding SelectedGame.Name}" TextOptions.TextFormattingMode="Ideal" MaxWidth="{DynamicResource TitleWidth}" TextWrapping="Wrap"
+                               FontSize="{DynamicResource TitleSize}" FontWeight="Bold" FontFamily="Segoe UI Variable Display, Segoe UI" />
+                </Viewbox>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
+                    <TextBlock Style="{StaticResource MenuGlyph}" Text="{Binding SelectedGame.SourceIcon}" />
+                    <TextBlock Text="{Binding SelectedGame.SourceText}" FontSize="17" Foreground="#EBEDF6" />
+                    <Border Background="#70FFFFFF" Width="1" Height="15" Margin="17,3,17,0" />
+                    <TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE823;" />
+                    <TextBlock Text="{Binding SelectedGame.PlaytimeText}" FontSize="17" />
+                    <TextBlock Text="{Binding SelectedGame.LastPlayedText, StringFormat='  ·  {0}', TargetNullValue=''}" FontSize="17" Foreground="#DBFFFFFF" />
+                </StackPanel>
+                <StackPanel x:Name="PlayRow" Orientation="Horizontal">
+                    <StackPanel.Resources>
+                        <Style TargetType="Button" BasedOn="{StaticResource IconButton}">
+                            <Setter Property="Width" Value="54" />
+                            <Setter Property="Height" Value="54" />
+                            <Setter Property="Margin" Value="12,0,0,0" />
+                        </Style>
+                    </StackPanel.Resources>
+                    <Button x:Name="PlayButton" Style="{StaticResource LaunchButton}" AutomationProperties.Name="Play" Command="{Binding PlayCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M0,0 L14,9 L0,18 Z" VerticalAlignment="Center" Margin="0,2,12,0" />
+                            <TextBlock Text="Play" Margin="0,0,0,3" />
+                        </StackPanel>
+                    </Button>
+                    <Button Content="&#xE7F4;" Command="{Binding MoveGameCommand}" ToolTip="Move game to next display" AutomationProperties.Name="Move game to next display" Visibility="{Binding IsGameRunning, Converter={StaticResource Vis}}" />
+                    <Button Command="{Binding ToggleFavoriteCommand}" ToolTip="Favorite" AutomationProperties.Name="Favorite">
+                        <TextBlock>
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="&#xE734;" />
+                                    <Style.Triggers><DataTrigger Binding="{Binding SelectedGame.G.Favorite}" Value="True"><Setter Property="Text" Value="&#xE735;" /></DataTrigger></Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Button>
+                    <Button Content="&#xE70F;" Command="{Binding BeginEditCommand}" ToolTip="Game settings" AutomationProperties.Name="Game settings" />
+                    <Button Content="&#xE77A;" Command="{Binding ToggleHomeCommand}" ToolTip="Remove from Home" AutomationProperties.Name="Remove from Home" />
+                </StackPanel>
+            </StackPanel>
+            <DockPanel Grid.Row="1" Visibility="{Binding HasHomeGames, Converter={StaticResource Vis}}">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding HomePosition, StringFormat={}{0:00}}" />
+                    <TextBlock FontSize="16" Foreground="{StaticResource Dim}" Text="{Binding HomeGames.Count, StringFormat='  /  {0:00}'}" />
+                </StackPanel>
+                <Border x:Name="GameLight" Background="{StaticResource Ice}" CornerRadius="2" Width="4" Height="18" Margin="0,3,10,0" />
+                <TextBlock Text="Your games" FontWeight="SemiBold" FontSize="20" />
+                <Border Background="#26FFFFFF" Height="1" Margin="20,4,18,0" />
+            </DockPanel>
+            <ListBox x:Name="Carousel" BorderBrush="{StaticResource Ice}" ScrollViewer.CanContentScroll="True" Grid.Row="2" Margin="-16,0,-64,0" Visibility="{Binding HasHomeGames, Converter={StaticResource Vis}}" ItemsSource="{Binding HomeGames}" SelectedItem="{Binding SelectedGame}" Background="Transparent" BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Hidden" ScrollViewer.VerticalScrollBarVisibility="Disabled"
                      KeyboardNavigation.DirectionalNavigation="Contained">
-                <ListBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel Orientation="Horizontal" Margin="16,0" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+                <ListBox.OpacityMask>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="Black" Offset="0.966" />
+                        <GradientStop Color="Transparent" Offset="1" />
+                    </LinearGradientBrush>
+                </ListBox.OpacityMask>
+                <ListBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel Orientation="Horizontal" SizeChanged="CarouselViewportChanged" Margin="16,0,52,0" /></ItemsPanelTemplate></ListBox.ItemsPanel>
                 <ListBox.ItemContainerStyle>
                     <Style TargetType="ListBoxItem" BasedOn="{StaticResource TileItem}">
-                        <Setter Property="Width" Value="136" />
-                        <Setter Property="Height" Value="204" />
-                        <Setter Property="Margin" Value="0,30,22,30" />
+                        <Setter Property="Width" Value="{DynamicResource HomeTileWidth}" />
+                        <Setter Property="Height" Value="{DynamicResource HomeTileHeight}" />
+                        <Setter Property="Margin" Value="0,24,20,24" />
                     </Style>
                 </ListBox.ItemContainerStyle>
                 <ListBox.ItemTemplate><DataTemplate><Grid /></DataTemplate></ListBox.ItemTemplate>
             </ListBox>
-            <TextBlock Grid.Row="1" Margin="0,24,0,0" FontSize="24" Foreground="{StaticResource Dim}" TextWrapping="Wrap"
-                       Visibility="{Binding HasHomeGames, Converter={StaticResource NotVis}}"
-                       Text="Your Home is empty. In Library, pick a game and press Add to Home (or Options › Game settings › Show on Home)." />
-            <StackPanel x:Name="HomeDetails" Grid.Row="1" VerticalAlignment="Bottom" Margin="0,0,0,36" Visibility="{Binding HomeHasSelection, Converter={StaticResource Vis}}">
-                <StackPanel.RenderTransform><TranslateTransform /></StackPanel.RenderTransform>
-                <TextBlock Text="{Binding SelectedGame.Name}" FontSize="76" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="1300" HorizontalAlignment="Left" Margin="0,0,0,26">
-                    <TextBlock.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.7" Color="Black" /></TextBlock.Effect>
-                </TextBlock>
-                <StackPanel x:Name="PlayRow" Orientation="Horizontal">
-                    <Button x:Name="PlayButton" Style="{StaticResource IconButton}" Width="Auto" Height="Auto" Padding="64,15" BorderThickness="3" FontSize="26" FontFamily="Segoe UI Variable Text, Segoe UI" FontWeight="SemiBold" Margin="0,0,12,0" Content="▶  Play" Command="{Binding PlayCommand}" />
-                    <Button Background="{StaticResource NeutralAction}" Content="Move game to next display" Command="{Binding MoveGameCommand}" Visibility="{Binding IsGameRunning, Converter={StaticResource Vis}}" />
-                    <!-- compact round actions: favourite, game settings, remove from Home -->
-                    <Button Style="{StaticResource IconButton}" Content="&#xE734;" Command="{Binding ToggleFavoriteCommand}" ToolTip="Favorite" Margin="0,0,12,0" />
-                    <Button Style="{StaticResource IconButton}" Content="&#xE70F;" Command="{Binding BeginEditCommand}" ToolTip="Game settings" Margin="0,0,12,0" />
-                    <Button Style="{StaticResource IconButton}" Content="&#xE77A;" Command="{Binding ToggleHomeCommand}" ToolTip="Remove from Home" Margin="0,0,28,0" />
-                    <!-- info on the same line -->
-                    <Border Style="{StaticResource InfoCard}" VerticalAlignment="Center">
-                        <StackPanel><TextBlock Text="Playtime" Style="{StaticResource InfoLabel}" /><TextBlock Text="{Binding SelectedGame.PlaytimeText}" Style="{StaticResource InfoValue}" /></StackPanel>
-                    </Border>
-                    <Border Style="{StaticResource InfoCard}" VerticalAlignment="Center">
-                        <StackPanel><TextBlock Text="Last played" Style="{StaticResource InfoLabel}" /><TextBlock Text="{Binding SelectedGame.LastPlayedText}" Style="{StaticResource InfoValue}" /></StackPanel>
-                    </Border>
-                </StackPanel>
-            </StackPanel>
         </Grid>
 
         <!-- LIBRARY -->
-        <Grid x:Name="LibraryLayer" Grid.Row="1" Margin="0,14,0,0" HorizontalAlignment="Center" Visibility="{Binding IsLibrary, Converter={StaticResource Vis}}">
+        <Grid x:Name="LibraryLayer" Grid.Row="1" Margin="0,16,0,0" HorizontalAlignment="Center" Visibility="{Binding IsLibrary, Converter={StaticResource Vis}}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <StackPanel Margin="16,0,30,4">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="Library" FontSize="28" FontWeight="SemiBold" />
+                    <TextBlock Text="Library" FontSize="34" FontWeight="SemiBold" />
                     <Border Background="{StaticResource ControlSurface}" CornerRadius="16" Padding="11,3" Margin="10,0" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding LibraryGames.Count}" FontSize="17" Foreground="{StaticResource Fg}" />
+                        <TextBlock Text="{Binding LibraryGames.Count}" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource Ice}" />
                     </Border>
                 </StackPanel>
-                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Focusable="False" Margin="0,3,0,2" HorizontalContentAlignment="Stretch">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Focusable="False" Margin="0,8,0,5" HorizontalContentAlignment="Stretch">
                     <Grid x:Name="LibraryBar">
                         <Grid.Resources>
                             <Style TargetType="Button" BasedOn="{StaticResource FocusPill}">
@@ -574,12 +683,9 @@
                                 <Setter Property="Padding" Value="12,0" />
                                 <Setter Property="Margin" Value="0,0,8,0" />
                             </Style>
-                            <SolidColorBrush x:Key="HoverSurface" Color="Transparent" />
-                            <SolidColorBrush x:Key="Card" Color="#FB312130" />
-                            <SolidColorBrush x:Key="Accent" Color="#89583D" />
                             <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
                                 <Setter Property="Height" Value="42" />
-                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Background" Value="#17FFFFFF" />
                                 <Style.Triggers>
                                     <Trigger Property="IsKeyboardFocusWithin" Value="True">
                                         <Setter Property="Background" Value="{StaticResource FocusHighlight}" />
@@ -595,16 +701,31 @@
                         <ComboBox x:Name="LibraryFilter" Grid.Column="1" Margin="8,0" AutomationProperties.Name="Filter games" ToolTip="Filter games" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" />
                         <ComboBox Grid.Column="2" Margin="0,0,8,0" AutomationProperties.Name="Sort games" ToolTip="Sort games" ItemsSource="{Binding Sorts}" SelectedItem="{Binding Sort}" />
                         <StackPanel Grid.Column="3" Orientation="Horizontal">
-                            <Button Content="Scan for games" Command="{Binding RescanLibraryCommand}" />
-                            <Button Content="Add Game" Command="{Binding BeginAddCommand}" />
-                            <Button Content="Game settings" Command="{Binding BeginEditCommand}" ToolTip="Edit the selected game (Options on a game, or right-click)" />
-                            <Button FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Width="42" Padding="0" Content="{Binding HomeToggleGlyph}" ToolTip="{Binding HomeToggleLabel}"
+                            <Button Command="{Binding RescanLibraryCommand}" AutomationProperties.Name="Scan for games" ToolTip="Scan for games">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE72C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,2,8,0" />
+                                    <TextBlock Text="Scan" />
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding BeginAddCommand}" AutomationProperties.Name="Add game">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE710;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,2,8,0" />
+                                    <TextBlock Text="Add game" />
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding BeginEditCommand}" AutomationProperties.Name="Game settings" ToolTip="Edit the selected game (Options on a game, or right-click)">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource MenuGlyph}" Text="&#xE70F;" FontSize="15" />
+                                    <TextBlock Text="Game settings" />
+                                </StackPanel>
+                            </Button>
+                            <Button FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Width="42" Padding="0" Content="{Binding HomeToggleGlyph}" AutomationProperties.Name="{Binding HomeToggleLabel}" ToolTip="{Binding HomeToggleLabel}"
                                 Command="{Binding ToggleHomeCommand}" Margin="0" />
                         </StackPanel>
                     </Grid>
                 </ScrollViewer>
             </StackPanel>
-            <ListBox x:Name="LibraryGrid" Grid.Row="1" ItemsSource="{Binding LibraryGames}" SelectedItem="{Binding SelectedGame}" Background="Transparent" BorderThickness="0"
+            <ListBox x:Name="LibraryGrid" BorderBrush="{StaticResource Ice}" Grid.Row="1" ItemsSource="{Binding LibraryGames}" SelectedItem="{Binding SelectedGame}" Background="Transparent" BorderThickness="0"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled" KeyboardNavigation.DirectionalNavigation="Contained">
                 <!-- Room around the tiles: the selected one grows 6% from its centre and glows, so the top row and edges mustn't be cut -->
                 <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel Margin="16,10,4,4" /></ItemsPanelTemplate></ListBox.ItemsPanel>
@@ -619,10 +740,18 @@
                 </ListBox.ItemContainerStyle>
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <Border Height="44" Padding="1,3">
+                        <Border Height="50" Padding="1,6,1,2">
                             <StackPanel>
-                                <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
-                                <TextBlock Text="{Binding PlaytimeText}" FontSize="13" Foreground="{StaticResource Dim}" Margin="0,1,0,0" />
+                                <TextBlock Text="{Binding Name}" FontSize="15" MaxHeight="40" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasPlaytime}" Value="False"><Setter Property="TextWrapping" Value="WrapWithOverflow" /></DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text="{Binding PlaytimeText}" FontSize="13" Foreground="{StaticResource Dim}" Margin="0,1,0,0" Visibility="{Binding HasPlaytime, Converter={StaticResource Vis}}" />
                             </StackPanel>
                         </Border>
                     </DataTemplate>
@@ -637,7 +766,7 @@
         <Grid x:Name="SettingsPage" Grid.Row="1" Margin="64,28,64,24" MaxWidth="1510" Visibility="{Binding IsSettings, Converter={StaticResource Vis}}">
             <Grid.ColumnDefinitions><ColumnDefinition Width="0.26*" MaxWidth="285" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
             <DockPanel Margin="0,0,24,0">
-                <TextBlock DockPanel.Dock="Top" Text="Settings" FontSize="42" FontWeight="Light" Margin="16,0,0,20" />
+                <TextBlock DockPanel.Dock="Top" Text="Settings" FontSize="34" FontWeight="SemiBold" Margin="12,0,0,20" />
                 <ListBox x:Name="SettingsRail" ItemsSource="{Binding SettingsCategories}" SelectedItem="{Binding SettingsSection}"
                          PreviewMouseLeftButtonUp="SettingsCategoryClicked" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                          Background="Transparent" BorderThickness="0" KeyboardNavigation.DirectionalNavigation="Contained">
@@ -648,11 +777,21 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ListBoxItem">
-                                        <Border x:Name="row" Background="Transparent" BorderBrush="Transparent" BorderThickness="4,0,0,0" Padding="12,12" Margin="0,0,0,4" CornerRadius="6">
-                                            <TextBlock Text="{Binding Name}" FontSize="22" VerticalAlignment="Center" />
+                                        <Border x:Name="row" Background="Transparent" BorderBrush="Transparent" BorderThickness="4,0,0,0" Padding="12,12" Margin="0,0,0,4" CornerRadius="12">
+                                            <DockPanel>
+                                                <TextBlock Text="{Binding Glyph}" FontSize="19" VerticalAlignment="Center" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,2,14,0" />
+                                                <TextBlock Text="{Binding Name}" FontSize="20" VerticalAlignment="Center" />
+                                            </DockPanel>
                                         </Border>
                                         <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter Property="Foreground" Value="{StaticResource Ice}" />
+                                                <Setter Property="FontWeight" Value="SemiBold" />
+                                                <Setter TargetName="row" Property="BorderBrush" Value="{StaticResource Ice}" />
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="#19FFFFFF" /></Trigger>
                                             <Trigger Property="IsKeyboardFocused" Value="True">
+                                                <Setter TargetName="row" Property="BorderBrush" Value="Transparent" />
                                                 <Setter TargetName="row" Property="Background" Value="White" />
                                                 <Setter Property="Foreground" Value="#191919" />
                                             </Trigger>
@@ -665,17 +804,13 @@
                 </ListBox>
             </DockPanel>
 
-            <DockPanel Grid.Column="1">
+            <Border Grid.Column="1" Background="#22FFFFFF" Width="1" HorizontalAlignment="Left" Margin="0,10,0,6" />
+            <DockPanel Grid.Column="1" Margin="16,0,0,0">
                 <ScrollViewer x:Name="SettingsLayer" VerticalScrollBarVisibility="Auto" Focusable="False">
                 <ScrollViewer.Resources>
-                    <SolidColorBrush x:Key="Card" Color="#F4312030" />
                     <SolidColorBrush x:Key="ControlSurface" Color="Transparent" />
                     <SolidColorBrush x:Key="PanelEdge" Color="Transparent" />
-                    <SolidColorBrush x:Key="Accent" Color="#686868" />
-                    <SolidColorBrush x:Key="HoverSurface" Color="#535353" />
-                    <SolidColorBrush x:Key="FocusHighlight" Color="#FFFFFF" />
                     <SolidColorBrush x:Key="ToggleSurface" Color="Transparent" />
-                    <SolidColorBrush x:Key="ToggleActive" Color="#737373" />
                     <SolidColorBrush x:Key="ToggleFocus" Color="#FFFFFF" />
                     <SolidColorBrush x:Key="ToggleFocusText" Color="#191919" />
                     <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
@@ -691,7 +826,7 @@
                         </Style.Triggers>
                     </Style>
                 </ScrollViewer.Resources>
-                <StackPanel HorizontalAlignment="Stretch" Margin="20,8,20,40">
+                <StackPanel HorizontalAlignment="Stretch" Margin="20,0,20,40">
 
                     <!-- Displays -->
                     <StackPanel Visibility="{Binding SettingsSection.Name, Converter={StaticResource Is}, ConverterParameter=Displays}">
@@ -699,16 +834,8 @@
                         <Border Background="Transparent" CornerRadius="8" Padding="16,10" Margin="0,0,0,12" Visibility="{Binding RemapRequired, Converter={StaticResource Vis}}">
                             <TextBlock Text="Your preferred display can't be identified uniquely. Pick it again with “Set Preferred” or “Test Display”." FontSize="17" TextWrapping="Wrap" />
                         </Border>
-                        <Border CornerRadius="14" Padding="22,18" Margin="0,0,0,14">
-                            <DockPanel>
-                                <TextBlock DockPanel.Dock="Left" Text="&#xE7F4;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="34" Margin="0,0,18,0" VerticalAlignment="Center" />
-                                <StackPanel>
-                                    <TextBlock Text="Preferred display" FontSize="17" />
-                                    <TextBlock Text="{Binding PreferredStatus}" FontSize="30" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                    <TextBlock Text="{Binding HostDisplayName, StringFormat='Gaming Hub is on {0}'}" FontSize="15" Margin="0,4,0,0" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
+                        <TextBlock Text="{Binding PreferredStatus, StringFormat='Preferred display  ·  {0}'}" Style="{StaticResource Note}" Margin="0,0,0,14"
+                                   Visibility="{Binding ShowPreferredSummary, Converter={StaticResource Vis}}" />
                         <ListBox x:Name="DisplayMap" AutomationProperties.Name="Inspect a display" ItemsSource="{Binding Displays}"
                                  SelectedItem="{Binding InspectedDisplay, Mode=TwoWay}" Background="Transparent" BorderThickness="0"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled">
@@ -721,12 +848,16 @@
                                     <Setter Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate TargetType="ListBoxItem">
-                                                <Border x:Name="screen" Background="Transparent" CornerRadius="14" Padding="12" Width="218" Margin="0,0,10,8">
+                                                <Border x:Name="screen" Background="#0DFFFFFF" CornerRadius="18" Padding="16" Width="326" MinHeight="108" Margin="0,0,14,8">
                                                     <ContentPresenter />
                                                 </Border>
                                                 <ControlTemplate.Triggers>
-                                                    <Trigger Property="IsSelected" Value="True"><Setter Property="FontWeight" Value="SemiBold" /></Trigger>
-                                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="screen" Property="Background" Value="#595959" /></Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter Property="FontWeight" Value="SemiBold" />
+                                                        <Setter Property="Foreground" Value="{StaticResource Ice}" />
+                                                        <Setter TargetName="screen" Property="Background" Value="{StaticResource Glass}" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="screen" Property="Background" Value="{StaticResource HoverSurface}" /></Trigger>
                                                     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="screen" Property="Background" Value="White" /><Setter Property="Foreground" Value="#191919" /></Trigger>
                                                 </ControlTemplate.Triggers>
                                             </ControlTemplate>
@@ -736,19 +867,27 @@
                             </ListBox.ItemContainerStyle>
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <StackPanel>
-                                        <Viewbox Width="94" Height="57" Margin="0,0,0,8">
+                                    <DockPanel VerticalAlignment="Center">
+                                        <Viewbox DockPanel.Dock="Left" Width="94" Height="57" Margin="0,0,16,0">
                                             <Canvas Width="96" Height="58">
-                                                <Rectangle Width="92" Height="46" Canvas.Left="2" Canvas.Top="1" RadiusX="4" RadiusY="4" Fill="#161616" Stroke="#B1B1B1" StrokeThickness="2" />
-                                                <TextBlock Canvas.Top="14" Width="96" TextAlignment="Center" Text="Hub is here" FontSize="13" Foreground="#DEDEDE" FontWeight="SemiBold" Visibility="{Binding IsHost, Converter={StaticResource Vis}}" />
+                                                <Rectangle Width="92" Height="46" Canvas.Left="2" Canvas.Top="1" RadiusX="4" RadiusY="4" Fill="#0C1421" Stroke="#91A5BD" StrokeThickness="2" />
+                                                <Rectangle Width="88" Height="42" RadiusX="2" RadiusY="2" Canvas.Left="4" Canvas.Top="3" Fill="{StaticResource Atmosphere}" Visibility="{Binding CanUse, Converter={StaticResource Vis}}" />
+                                                <Viewbox Canvas.Left="36" Canvas.Top="12" Width="24" Height="24" Visibility="{Binding IsHost, Converter={StaticResource Vis}}">
+                                                    <Grid Width="40" Height="40">
+                                                        <Path Data="{StaticResource HubMark}" Fill="White" />
+                                                        <Path Data="{StaticResource HubMarkLight}" Fill="{StaticResource Ice}" />
+                                                    </Grid>
+                                                </Viewbox>
                                                 <Path Stroke="#B1B1B1" StrokeThickness="2.5" Data="M48,47 V54 M34,55 H62" Visibility="{Binding Info.LooksLikeTv, Converter={StaticResource NotVis}}" />
                                                 <Path Stroke="#B1B1B1" StrokeThickness="2.5" Data="M22,47 L16,55 M74,47 L80,55" Visibility="{Binding Info.LooksLikeTv, Converter={StaticResource Vis}}" />
                                             </Canvas>
                                         </Viewbox>
-                                        <TextBlock Text="{Binding Info.Identity.FriendlyName}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                        <TextBlock Text="{Binding ConnectionLabel}" FontSize="14" />
-                                        <TextBlock Text="★ Preferred" FontSize="15" Visibility="{Binding IsPreferred, Converter={StaticResource Vis}}" />
-                                    </StackPanel>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding RoleLabel}" FontSize="13" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Info.Identity.FriendlyName}" FontSize="20" FontWeight="SemiBold" Margin="0,2" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}" />
+                                            <TextBlock Text="{Binding ConnectionLabel}" Opacity="0.86" FontSize="14" />
+                                        </StackPanel>
+                                    </DockPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
@@ -758,9 +897,8 @@
                                 <DataTemplate>
                                     <Border Background="Transparent" CornerRadius="14" Padding="0,14" Margin="0,2,0,10">
                                         <StackPanel>
-                                            <TextBlock Text="{Binding Title}" FontSize="21" FontWeight="SemiBold" />
-                                            <TextBlock Text="{Binding Details}" Foreground="{StaticResource Dim}" FontSize="15" TextWrapping="Wrap" />
-                                            <TextBlock Text="{Binding IdentityText}" Foreground="{StaticResource Dim}" FontSize="13" Margin="0,4,0,12" />
+                                            <TextBlock Text="{Binding Info.Identity.FriendlyName, StringFormat='Configure {0}'}" FontSize="20" FontWeight="SemiBold" ToolTip="{Binding IdentityText}" />
+                                            <TextBlock Text="{Binding Details}" ToolTip="{Binding Info.GdiName}" Margin="0,4,0,14" Foreground="{StaticResource Dim}" FontSize="15" TextWrapping="Wrap" />
                                             <WrapPanel>
                                                 <Button Content="Test Display" IsEnabled="{Binding CanUse}" Margin="0,0,10,0" Command="{Binding DataContext.TestDisplayCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
                                                 <Button x:Name="pref" Content="Set Preferred" Margin="0,0,10,0" Command="{Binding DataContext.SetPreferredCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
@@ -781,16 +919,16 @@
                                 </DataTemplate>
                             </ContentControl.ContentTemplate>
                         </ContentControl>
-                        <TextBlock Text="{Binding FallbackText}" Foreground="{StaticResource Dim}" FontSize="15" Margin="0,0,0,8" />
+                        <TextBlock Text="{Binding FallbackText}" Foreground="{StaticResource Dim}" FontSize="16" Margin="0,0,0,10" />
                         <WrapPanel Margin="0,2,0,0">
-                            <Button x:Name="FallbackToPrimary" Content="Fallback: Windows primary" Command="{Binding UsePrimaryFallbackCommand}" />
+                            <Button x:Name="FallbackToPrimary" Content="Use Windows primary" Command="{Binding UsePrimaryFallbackCommand}" />
                             <Button Content="Rescan displays" Command="{Binding RescanDisplaysCommand}" />
                         </WrapPanel>
-                        <TextBlock Text="Behavior" Style="{StaticResource SubHead}" />
+                        <TextBlock Text="Display behavior" Style="{StaticResource SubHead}" />
                         <Border Style="{StaticResource RowCard}">
                             <StackPanel>
                                 <CheckBox Style="{StaticResource ToggleRow}" Content="Move to the preferred display" Tag="Switch to your preferred display as soon as it is available." IsChecked="{Binding DisplaySettings.AutoSwitchToPreferred}" Command="{Binding SaveSettingsCommand}" />
-                                <CheckBox Style="{StaticResource ToggleRow}" Content="Make the preferred display the main display when extending" Tag="When Gaming Hub extends the desktop (PS triple-press or Extend), Windows also uses the preferred display as its main display, with the taskbar and new windows. Switching back to one screen makes your other display the main one again." IsChecked="{Binding DisplaySettings.MakePreferredMainOnExtend}" Command="{Binding SaveSettingsCommand}" />
+                                <CheckBox Style="{StaticResource ToggleRow}" Content="Make the preferred screen primary when extending" Tag="Move the Windows taskbar and new windows to that display. Returning to one screen restores the other display as primary." IsChecked="{Binding DisplaySettings.MakePreferredMainOnExtend}" Command="{Binding SaveSettingsCommand}" />
                                 <CheckBox Style="{StaticResource ToggleRow}" Content="Return to the fallback display" Tag="Move back to the fallback display when the preferred display is no longer available." IsChecked="{Binding DisplaySettings.ReturnToFallback}" Command="{Binding SaveSettingsCommand}" />
                                 <CheckBox Style="{StaticResource ToggleRow}" Content="Open when the preferred display connects" Tag="Bring Gaming Hub to the front when the preferred display connects. Skipped while a game is running." IsChecked="{Binding DisplaySettings.AutoOpenOnPreferredConnect}" Command="{Binding SaveSettingsCommand}" />
                                 <CheckBox Style="{StaticResource ToggleRow}" Content="Remember the last display" Tag="Use the display Gaming Hub was last shown on when the preferred display is unavailable." IsChecked="{Binding DisplaySettings.RememberLastDisplay}" Command="{Binding SaveSettingsCommand}" />
@@ -830,11 +968,14 @@
                         <TextBlock Text="{Binding ControllerStatus}" FontSize="16" Foreground="{StaticResource Dim}" Margin="0,0,0,14" TextWrapping="Wrap" />
                         <Border Style="{StaticResource RowCard}">
                             <StackPanel>
-                                <CheckBox Style="{StaticResource ToggleRow}" Content="PS button opens Gaming Hub" Tag="Bring Gaming Hub to the front from the desktop or another app. Inside Gaming Hub, the PS button opens the quick menu." IsChecked="{Binding ControllerSettings.PsButtonOpensHub}" Command="{Binding SaveSettingsCommand}" />
-                                <CheckBox Style="{StaticResource ToggleRow}" Content="Quick menu during games" Tag="Press PS for sound, display and game controls. Press Circle to resume. Exclusive fullscreen games may briefly minimize while the menu is open." IsChecked="{Binding ControllerSettings.QuickMenuOverGames}" Command="{Binding SaveSettingsCommand}" />
-                                <CheckBox Style="{StaticResource ToggleRow}" Content="Triple-press PS to extend the desktop" Tag="Press PS three times with up to 1.5 seconds between taps to turn on your preferred display (for example the TV) when it's plugged in but not part of the Windows desktop, like Win+P › Extend. Gaming Hub then moves there." IsChecked="{Binding ControllerSettings.PsDoubleExtendsDisplay}" Command="{Binding SaveSettingsCommand}" />
-                                <CheckBox Style="{StaticResource ToggleRow}" Content="Triple-press PS to stop extending" Tag="Disconnect the preferred display from the desktop when another screen is active. Enable both triple-press options to switch back and forth." IsChecked="{Binding ControllerSettings.PsTripleStopsExtending}" Command="{Binding SaveSettingsCommand}" />
-                                <CheckBox Style="{StaticResource ToggleRow}" Content="Touchpad moves the pointer" Tag="Slide a finger on the touchpad to move the pointer and press the touchpad to click, in Gaming Hub and on the desktop. Off while a game is running. Windows doesn't allow it on administrator (UAC) prompts." IsChecked="{Binding ControllerSettings.TouchpadPointer}" Command="{Binding SaveSettingsCommand}" />
+                                <TextBlock Text="PS button" Style="{StaticResource SubHead}" Margin="6,0,0,10" />
+                                <CheckBox Style="{StaticResource ToggleRow}" Content="PS button opens Gaming Hub" Tag="Press PS to bring Gaming Hub forward. Press it inside the hub for the Quick Menu." IsChecked="{Binding ControllerSettings.PsButtonOpensHub}" Command="{Binding SaveSettingsCommand}" />
+                                <CheckBox Style="{StaticResource ToggleRow}" Content="Quick menu during games" Tag="Press PS for game controls and Circle to resume. Exclusive fullscreen games may briefly minimize." IsChecked="{Binding ControllerSettings.QuickMenuOverGames}" Command="{Binding SaveSettingsCommand}" />
+                                <CheckBox Style="{StaticResource ToggleRow}" Content="Triple-press PS to extend the desktop" Tag="Press PS three times, up to 1.5 seconds apart, to extend to your connected preferred screen and move the hub there." IsChecked="{Binding ControllerSettings.PsDoubleExtendsDisplay}" Command="{Binding SaveSettingsCommand}" />
+                                <CheckBox Style="{StaticResource ToggleRow}" Content="Triple-press PS to stop extending" Tag="Return to the other screen. Enable both triple-press options to switch back and forth." IsChecked="{Binding ControllerSettings.PsTripleStopsExtending}" Command="{Binding SaveSettingsCommand}" />
+                                <CheckBox Style="{StaticResource ToggleRow}" Content="Allow the triple-press during full-screen games" Tag="Allow the display shortcuts above while playing full screen. Changing the desktop layout can minimize the game or interrupt play." IsChecked="{Binding ControllerSettings.PsButtonOverGames}" Command="{Binding SaveSettingsCommand}" />
+                                <TextBlock Text="Touchpad" Style="{StaticResource SubHead}" />
+                                <CheckBox Style="{StaticResource ToggleRow}" Content="Touchpad moves the pointer" Tag="Slide to move and press to click. The touchpad pauses during games." IsChecked="{Binding ControllerSettings.TouchpadPointer}" Command="{Binding SaveSettingsCommand}" />
                                 <DockPanel Style="{StaticResource ValueRow}">
                                     <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding TouchpadSpeeds}" SelectedItem="{Binding TouchpadSpeedName}" MinWidth="200" VerticalAlignment="Center" />
                                     <StackPanel VerticalAlignment="Center">
@@ -850,7 +991,7 @@
                                         <TextBlock Text="A free, open-source virtual mouse driver by the author of DS4Windows. Windows treats its input like a real mouse, so it works where other controller input is blocked. Installing it requires administrator approval." Style="{StaticResource RowDesc}" />
                                     </StackPanel>
                                 </DockPanel>
-                                <CheckBox Style="{StaticResource ToggleRow}" Content="Allow the triple-press during full-screen games" Tag="Allow the display shortcuts above while playing full screen. Changing the desktop layout can minimize the game or interrupt play." IsChecked="{Binding ControllerSettings.PsButtonOverGames}" Command="{Binding SaveSettingsCommand}" />
+                                <TextBlock Text="Lights and feedback" Style="{StaticResource SubHead}" />
                                 <DockPanel Style="{StaticResource ValueRow}">
                                     <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding LightBarColors}" SelectedItem="{Binding SelectedLightBar}" AutomationProperties.Name="Controller 1 light bar color" MinWidth="200" VerticalAlignment="Center" />
                                     <TextBlock Text="Controller 1 light bar color" FontSize="19" VerticalAlignment="Center" />
@@ -1015,21 +1156,27 @@
             </DockPanel>
         </Grid>
 
+        <TextBlock Grid.Row="2" Text="{Binding SelectedItem.Name, ElementName=LibraryGrid}" Visibility="{Binding IsLibrary, Converter={StaticResource Vis}}"
+                   Margin="460,2,64,18" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="16" />
         <!-- Hints: a small pointer to the Controls list (Create button / F4) instead of a permanent bar -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="64,8,64,26">
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="64,2,64,18">
             <StackPanel Orientation="Horizontal" Visibility="{Binding UsingController, Converter={StaticResource Vis}}">
                 <Border Style="{StaticResource KeyCap}" ToolTip="Create button"><Path Style="{StaticResource FaceIcon}" Data="M5,5 L5,0 M2.6,6.4 L0,3.4 M7.4,6.4 L10,3.4" /></Border>
                 <TextBlock Text="Controls" Style="{StaticResource KeyLabel}" />
+                <Border Style="{StaticResource KeyCap}" Margin="24,0,0,0"><TextBlock Text="PS" FontWeight="SemiBold" /></Border>
+                <TextBlock Text="Quick menu" Style="{StaticResource KeyLabel}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Visibility="{Binding UsingController, Converter={StaticResource NotVis}}">
                 <Border Style="{StaticResource KeyCap}"><TextBlock Text="F4" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,2" /></Border>
                 <TextBlock Text="Controls" Style="{StaticResource KeyLabel}" />
+                <Border Style="{StaticResource KeyCap}" Margin="24,0,0,0"><TextBlock Text="F3" /></Border>
+                <TextBlock Text="Quick menu" Style="{StaticResource KeyLabel}" />
             </StackPanel>
         </StackPanel>
 
         <!-- Controls list: controller and keyboard side by side. Create / F4 / ○ / Esc closes it. -->
         <Grid Grid.RowSpan="3" Background="#B8000000" Visibility="{Binding ShowControls, Converter={StaticResource Vis}}">
-            <Border Background="#F51F1F1F" CornerRadius="20" Padding="40,32" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Border Background="{StaticResource Sheet}" CornerRadius="24" Padding="40,32" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Viewbox StretchDirection="DownOnly">
                     <StackPanel>
                         <TextBlock Text="Controls" FontWeight="SemiBold" FontSize="30" Margin="0,0,0,22" />
@@ -1071,15 +1218,47 @@
 
         <!-- Add / Edit game -->
         <Grid KeyboardNavigation.DirectionalNavigation="Contained" KeyboardNavigation.TabNavigation="Cycle" Grid.RowSpan="3" Background="#CC080808" Visibility="{Binding IsEditing, Converter={StaticResource Vis}}">
-            <Border Background="{StaticResource Card}" CornerRadius="16" Padding="36" MaxWidth="980" Margin="20,24" VerticalAlignment="Center">
-                <DockPanel>
-                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
-                        <TextBlock Text="{Binding EditTitle}" FontSize="32" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Visibility="{Binding EditingExisting, Converter={StaticResource Vis}}" FontSize="18" Foreground="{StaticResource Fg}" Margin="0,6,0,0" TextWrapping="Wrap">
-                            <Run Text="Library source" FontWeight="SemiBold" /><Run Text="  ·  " /><Run Text="{Binding EditImportDescription, Mode=OneWay}" />
-                        </TextBlock>
-                    </StackPanel>
-                    <ScrollViewer x:Name="AddLayer" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <Border Background="{StaticResource Sheet}" CornerRadius="26" Padding="30" MaxWidth="1000" MaxHeight="960" Margin="20,24" VerticalAlignment="Center">
+                <Grid x:Name="AddLayer">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,20">
+                        <Border CornerRadius="16" Background="{StaticResource Atmosphere}" />
+                        <Border CornerRadius="16">
+                            <Border.Background>
+                                <ImageBrush Stretch="UniformToFill" AlignmentY="Center" ImageSource="{Binding NewBackground, Converter={StaticResource Img}, ConverterParameter=1100, IsAsync=True}" />
+                            </Border.Background>
+                        </Border>
+                        <Border CornerRadius="16">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0.8" EndPoint="1,0">
+                                    <GradientStop Offset="0" Color="#FB10121B" />
+                                    <GradientStop Offset="0.65" Color="#C110121B" />
+                                    <GradientStop Offset="1" Color="#3010121B" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <DockPanel Margin="18,14">
+                                <Border Width="60" Height="90" Margin="0,0,18,0" CornerRadius="7" Background="{StaticResource MissingArt}"
+                                        Visibility="{Binding EditingExisting, Converter={StaticResource Vis}}">
+                                    <Border CornerRadius="7">
+                                        <Border.Background>
+                                            <ImageBrush Stretch="UniformToFill" ImageSource="{Binding NewCover, Converter={StaticResource Img}, ConverterParameter=180, IsAsync=True}" />
+                                        </Border.Background>
+                                    </Border>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding EditTitle}" FontWeight="SemiBold" FontSize="29" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Visibility="{Binding EditingExisting, Converter={StaticResource Vis}}" FontSize="15" Foreground="#DFE4F1" Margin="0,6,0,0" TextWrapping="Wrap">
+                                        <Run Text="Library source" FontWeight="SemiBold" Foreground="White" /><Run Text="  ·  " /><Run Text="{Binding EditImportDescription, Mode=OneWay}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False" FontSize="15" Padding="0,0,12,0">
                       <StackPanel>
                         <StackPanel Visibility="{Binding EditIsManual, Converter={StaticResource Vis}}">
                             <TextBlock Text="Executable" Foreground="{StaticResource Dim}" />
@@ -1089,7 +1268,7 @@
                             </DockPanel>
                         </StackPanel>
                         <StackPanel Visibility="{Binding EditIsManual, Converter={StaticResource NotVis}}">
-                            <TextBlock Text="Launch location (blank = default)" Foreground="{StaticResource Dim}" />
+                            <TextBlock Text="Launch location (leave blank to use the default)" Foreground="{StaticResource Dim}" />
                             <DockPanel>
                                 <Button DockPanel.Dock="Right" Content="Browse…" Command="{Binding BrowseCustomExeCommand}" Margin="12,0,0,8" />
                                 <TextBox Text="{Binding NewCustomExe, UpdateSourceTrigger=PropertyChanged}" />
@@ -1098,7 +1277,7 @@
                         </StackPanel>
                         <TextBlock Text="Name" Foreground="{StaticResource Dim}" />
                         <TextBox Text="{Binding NewName, UpdateSourceTrigger=PropertyChanged}" />
-                        <TextBlock Text="Launch arguments (e.g. a game's own monitor/fullscreen switches)" Foreground="{StaticResource Dim}" />
+                        <TextBlock Text="Launch arguments (optional)" Foreground="{StaticResource Dim}" />
                         <TextBox Text="{Binding NewArgs, UpdateSourceTrigger=PropertyChanged}" />
                         <StackPanel Visibility="{Binding EditIsManual, Converter={StaticResource Vis}}">
                             <TextBlock Text="Working directory (blank = executable folder)" Foreground="{StaticResource Dim}" />
@@ -1106,20 +1285,20 @@
                         </StackPanel>
                         <TextBlock Text="Collections (comma separated)" Foreground="{StaticResource Dim}" />
                         <TextBox Text="{Binding NewCategories, UpdateSourceTrigger=PropertyChanged}" />
-                        <TextBlock Text="Cover / background art" Foreground="{StaticResource Dim}" />
+                        <TextBlock Text="Artwork" Style="{StaticResource SubHead}" Margin="0,12,0,8" />
                         <DockPanel Margin="0,0,0,4">
                             <Button DockPanel.Dock="Right" Content="Cover…" Command="{Binding BrowseImageCommand}" CommandParameter="cover" Margin="12,0,0,8" />
-                            <TextBox Text="{Binding NewCover, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox AutomationProperties.Name="Cover file" Text="{Binding NewCover, UpdateSourceTrigger=PropertyChanged}" />
                         </DockPanel>
                         <DockPanel>
                             <Button DockPanel.Dock="Right" Content="Background…" Command="{Binding BrowseImageCommand}" CommandParameter="background" Margin="12,0,0,8" />
-                            <TextBox Text="{Binding NewBackground, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox AutomationProperties.Name="Background file" Text="{Binding NewBackground, UpdateSourceTrigger=PropertyChanged}" />
                         </DockPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                             <Button Content="Find art automatically" Command="{Binding FindArtworkCommand}" />
                             <Button Content="Search images online…" Command="{Binding SearchArtworkCommand}" />
                         </StackPanel>
-                        <TextBlock Text="Launch display" Foreground="{StaticResource Dim}" />
+                        <TextBlock Text="Launch display" Style="{StaticResource SubHead}" Margin="0,12,0,8" />
                         <ComboBox ItemsSource="{Binding TargetOptions}" SelectedItem="{Binding NewTarget}" HorizontalAlignment="Left" MinWidth="460" />
                         <TextBlock Text="If that display is unavailable" Foreground="{StaticResource Dim}" />
                         <ComboBox ItemsSource="{Binding Fallbacks}" SelectedItem="{Binding NewFallback}" HorizontalAlignment="Left" MinWidth="460" />
@@ -1138,21 +1317,25 @@
                                 </DockPanel>
                             </StackPanel>
                         </Border>
-                        <StackPanel Orientation="Horizontal">
-                            <Button Content="Save" Command="{Binding SaveGameCommand}" Background="{StaticResource Accent}" />
-                            <Button Content="Cancel" Command="{Binding CancelEditCommand}" />
-                            <Button Content="{Binding RemoveLabel}" Command="{Binding RemoveGameCommand}" Background="#393939" Margin="40,0,0,0"
-                                    Visibility="{Binding EditingExisting, Converter={StaticResource Vis}}" />
-                        </StackPanel>
                       </StackPanel>
                     </ScrollViewer>
-                </DockPanel>
+                    <Border Grid.Row="2" Margin="0,16,0,0" Padding="0,18,0,0" BorderBrush="{StaticResource PanelEdge}" BorderThickness="0,1,0,0">
+                        <DockPanel LastChildFill="False">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button Content="Cancel" Command="{Binding CancelEditCommand}" />
+                                <Button Content="Save" Width="140" Command="{Binding SaveGameCommand}" Background="{StaticResource Accent}" Margin="0" />
+                            </StackPanel>
+                            <Button Content="{Binding RemoveLabel}" Command="{Binding RemoveGameCommand}" Background="#633243"
+                                    Visibility="{Binding EditingExisting, Converter={StaticResource Vis}}" />
+                        </DockPanel>
+                    </Border>
+                </Grid>
             </Border>
         </Grid>
 
         <!-- Display chooser (per-game fallback "Ask") -->
         <Grid KeyboardNavigation.DirectionalNavigation="Contained" KeyboardNavigation.TabNavigation="Cycle" Grid.RowSpan="3" Background="#E6080808" Visibility="{Binding ChoosingFor, Converter={StaticResource NotNull}}">
-            <Border x:Name="ChooseLayer" Background="{StaticResource Card}" CornerRadius="16" Padding="40" MinWidth="700" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Border x:Name="ChooseLayer" Background="{StaticResource Sheet}" CornerRadius="16" Padding="40" MinWidth="700" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <StackPanel>
                     <TextBlock Text="{Binding ChoosingFor.Name, StringFormat='Where should {0} start?'}" FontSize="30" Margin="0,0,0,20" />
                     <ItemsControl ItemsSource="{Binding Displays}" Focusable="False">
@@ -1200,7 +1383,7 @@
 
         <!-- Test Display overlay -->
         <Grid KeyboardNavigation.DirectionalNavigation="Contained" KeyboardNavigation.TabNavigation="Cycle" Grid.RowSpan="3" Background="#E6080808" Visibility="{Binding Testing, Converter={StaticResource NotNull}}">
-            <Border x:Name="TestLayer" Background="{StaticResource Card}" CornerRadius="16" Padding="40" MaxWidth="1100" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Border x:Name="TestLayer" Background="{StaticResource Sheet}" CornerRadius="16" Padding="40" MaxWidth="1100" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <StackPanel>
                     <TextBlock Text="Is Gaming Hub showing correctly on this display?" FontSize="32" />
                     <TextBlock Text="{Binding Testing.Title}" FontSize="26" Margin="0,20,0,4" />
@@ -1247,7 +1430,7 @@
         <!-- Power menu -->
         <Grid KeyboardNavigation.DirectionalNavigation="Contained" KeyboardNavigation.TabNavigation="Cycle" Grid.RowSpan="3" Background="#B8000000" Visibility="{Binding PowerMenuOpen, Converter={StaticResource Vis}}">
             <!-- A short vertical list in the quick menu's style: flat rows (icon, name, one-line note), white when focused -->
-            <Border x:Name="PowerLayer" Background="#F51F1F1F" CornerRadius="22" Padding="28" Width="460" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Border x:Name="PowerLayer" Background="{StaticResource Sheet}" CornerRadius="22" Padding="28" Width="460" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Border.Resources>
                     <Style x:Key="PowerRow" TargetType="Button">
                         <Setter Property="Foreground" Value="{StaticResource Fg}" />
@@ -1263,7 +1446,7 @@
                                         </DockPanel>
                                     </Border>
                                     <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#595959" /></Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource HoverSurface}" /></Trigger>
                                         <Trigger Property="IsKeyboardFocused" Value="True">
                                             <Setter TargetName="b" Property="Background" Value="White" />
                                             <Setter Property="Foreground" Value="#121212" />
@@ -1296,7 +1479,7 @@
         </Grid>
 
         <!-- Toast -->
-        <Border Grid.Row="2" HorizontalAlignment="Right" Margin="0,0,64,72" Background="#F0292929" CornerRadius="10" Padding="20,12" MaxWidth="900"
+        <Border Grid.Row="2" HorizontalAlignment="Right" Margin="0,0,64,72" Background="{StaticResource Card}" CornerRadius="10" Padding="20,12" MaxWidth="900"
                 Visibility="{Binding Toast, Converter={StaticResource NotNull}}">
             <TextBlock Text="{Binding Toast}" FontSize="18" TextWrapping="Wrap" />
         </Border>

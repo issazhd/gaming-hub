@@ -18,9 +18,16 @@ public sealed record DisplayItem(DisplayInfo Info, bool IsPreferred, bool IsFall
 {
     public string Title => $"{Info.Identity.FriendlyName}{(Info.IsPrimary ? "  (Windows primary)" : "")}";
     public string Details => Info.IsActive
-        ? $"{Info.Manufacturer} · {Info.Resolution} · {Info.ScalePercent}% · {Info.OutputTechnology} · {Info.GdiName}"
+        ? $"{Info.Manufacturer} · {Info.Resolution} · {Info.ScalePercent}% · {Info.OutputTechnology}"
         : $"{Info.Manufacturer} · {Info.OutputTechnology} · connected but not part of the desktop (enable it in Windows Display settings)";
-    public string ConnectionLabel => CanUse ? "On desktop" : "Connected · not extended";
+    public string RoleLabel => (IsHost, IsPreferred) switch
+    {
+        (true, true) => "Current  ·  Preferred",
+        (true, false) => "Current display",
+        (false, true) => "Preferred display",
+        _ => Info.LooksLikeTv ? "TV" : "Monitor"
+    };
+    public string ConnectionLabel => CanUse ? Info.IsPrimary ? "Windows primary" : "On desktop" : "Connected · not extended";
     public string IdentityText => $"ID {Info.Identity.HardwareId} · SN {(Info.Identity.HasEdidSerial ? Info.Identity.EdidSerialString ?? Info.Identity.EdidSerialNumber.ToString() : "n/a")}";
     public bool CanUse => Info.IsActive;
     /// <summary>Part of the desktop but not the Windows main display: "Make main display" is offered.</summary>
@@ -40,6 +47,7 @@ public sealed record GameTile(Game G) : INotifyPropertyChanged
     {
         if (_elapsed == seconds) return;
         _elapsed = seconds;
+        PropertyChanged?.Invoke(this, new(nameof(HasPlaytime)));
         PropertyChanged?.Invoke(this, new(nameof(PlaytimeText)));
         PropertyChanged?.Invoke(this, new(nameof(LastPlayedText)));
         PropertyChanged?.Invoke(this, new(nameof(Subtitle)));
@@ -48,8 +56,13 @@ public sealed record GameTile(Game G) : INotifyPropertyChanged
     public string? Cover => G.CoverPath;
     public string? Hero => G.BackgroundPath ?? G.CoverPath;
     public string Initial => G.Name.Length > 0 ? G.Name[..1] : "?";
-    public string LastPlayedText => _elapsed > 0 ? "Playing now" : G.LastPlayedUtc is { } lp ? lp.ToLocalTime().ToString("d MMM yyyy") : "Not yet";
+    public bool HasPlaytime => G.PlaytimeSeconds + _elapsed > 0;
+    public string? LastPlayedText => _elapsed > 0 ? "Playing now" : G.LastPlayedUtc is { } lp ? $"Last played {lp.ToLocalTime():d MMM yyyy}" : null;
     public string SourceText => SourceName(G.Source);
+    public string SourceIcon => G.Source switch
+    {
+        "shortcut" => "\uE8B7", "manual" => "\uE7FC", _ => "\uE719"
+    };
 
     /// <summary>Time played through Gaming Hub (sessions it launched and saw running).</summary>
     public string PlaytimeText => (G.PlaytimeSeconds + _elapsed) switch
@@ -192,7 +205,13 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>The Controls list (Create button / F4) is showing.</summary>
     [ObservableProperty] bool _showControls;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(HasSelection)), NotifyPropertyChangedFor(nameof(HomeToggleLabel)), NotifyPropertyChangedFor(nameof(HomeToggleGlyph)), NotifyPropertyChangedFor(nameof(HomeHasSelection))] GameTile? _selectedGame;
-    partial void OnSelectedGameChanged(GameTile? value) => RemoveArmed = false;
+    partial void OnSelectedGameChanged(GameTile? value)
+    {
+        RemoveArmed = false;
+        OnPropertyChanged(nameof(HomePosition));
+    }
+
+    public int HomePosition => SelectedGame is { } game ? HomeGames.IndexOf(game) + 1 : 0;
     public bool HasSelection => SelectedGame is not null;
     [ObservableProperty] string? _toast;
     [ObservableProperty] string _hostDisplayName = "";
@@ -203,6 +222,7 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] bool _remapRequired;
     [ObservableProperty] DisplayItem? _inspectedDisplay;
     [ObservableProperty] string _preferredStatus = "";
+    [ObservableProperty] bool _showPreferredSummary;
     [ObservableProperty] string _fallbackText = "";
     [ObservableProperty] bool _isScanning;
     [ObservableProperty] bool _isFirstRun;
@@ -289,6 +309,7 @@ public sealed partial class MainViewModel : ObservableObject
         HomeGames.Clear();
         foreach (var g in HomeOrdered(_all.Where(g => g.ShowOnHome)).Take(HomeLimit))
             HomeGames.Add(new GameTile(g));
+        OnPropertyChanged(nameof(HomePosition));
         OnPropertyChanged(nameof(HomeHasSelection)); OnPropertyChanged(nameof(HasHomeGames)); OnPropertyChanged(nameof(HomeUsageText));
 
         var filters = new[] { "All", "Favorites" }
@@ -344,6 +365,7 @@ public sealed partial class MainViewModel : ObservableObject
         HostDisplayName = host?.Identity.FriendlyName ?? "Location unavailable";
         HostIsTv = host?.LooksLikeTv == true;
         RemapRequired = preferred.Kind == MatchKind.Ambiguous;
+        ShowPreferredSummary = !rows.Any(d => d.IsPreferred);
         PreferredStatus = s.Preferred is null ? "None selected" : preferred.Kind switch
         {
             MatchKind.Ambiguous => $"{s.Preferred.FriendlyName} · needs identification",

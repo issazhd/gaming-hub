@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using GamingHub.App.Services;
 using GamingHub.App.ViewModels;
 using GamingHub.Core.Displays;
+using GamingHub.Core.Games;
 using GamingHub.Infrastructure.Displays;
 using GamingHub.Infrastructure.Games;
 
@@ -70,7 +71,7 @@ public partial class MainWindow : Window
         };
         vm.PropertyChanged += OnVmChanged;
         SettingsLayer.PreviewMouseWheel += SmoothWheel;
-        SizeChanged += (_, e) => FitLibrary(e.NewSize);
+        SizeChanged += (_, e) => FitShell(e.NewSize);
         vm.Displays.CollectionChanged += (_, _) => Dispatcher.BeginInvoke(RefocusDisplayButton, System.Windows.Threading.DispatcherPriority.Loaded);
         Carousel.SelectionChanged += (_, _) => AnimateTiles(Carousel, 1.18);
         LibraryGrid.SelectionChanged += (_, _) => AnimateTiles(LibraryGrid, 1.06);
@@ -147,10 +148,17 @@ public partial class MainWindow : Window
             else if (_vm.IsSettings) RevealContent(SettingsPage, enteringSettings: true);
         }
         if (e.PropertyName == nameof(MainViewModel.SettingsSection) && _vm.IsSettings)
+        {
             RevealContent(SettingsLayer);
-        if (e.PropertyName == nameof(MainViewModel.SettingsSection))   // new page: start at its top, focus stays in the rail
-            Dispatcher.BeginInvoke(() => { SettingsLayer.ScrollToTop(); if (!SettingsRail.IsKeyboardFocusWithin && Keyboard.FocusedElement is UIElement { IsVisible: false }) FocusFirst(); }, System.Windows.Threading.DispatcherPriority.Loaded);
-        if (e.PropertyName is nameof(MainViewModel.SelectedGame) or nameof(MainViewModel.CurrentPage)) UpdateHero();
+            Dispatcher.BeginInvoke(() =>
+            {
+                SettingsLayer.ScrollToTop();
+                // Shoulder buttons change the selection without moving keyboard focus.
+                if (_vm.IsSettings && (SettingsRail.IsKeyboardFocusWithin || Keyboard.FocusedElement is UIElement { IsVisible: false }))
+                    FocusFirst();
+            }, System.Windows.Threading.DispatcherPriority.Loaded);
+        }
+        if (e.PropertyName is nameof(MainViewModel.SelectedGame) or nameof(MainViewModel.CurrentPage) or nameof(MainViewModel.HasHomeGames)) UpdateHero();
     }
 
 
@@ -276,24 +284,66 @@ public partial class MainWindow : Window
         if (_vm.PowerMenuOpen) { PowerLayer.MoveFocus(new TraversalRequest(FocusNavigationDirection.First)); return; }
         FrameworkElement scope = _vm.ChoosingFor is not null ? ChooseLayer : _vm.IsEditing ? AddLayer : _vm.IsFirstRun ? FirstRunLayer
             : _vm.IsSettings ? SettingsRail : _vm.IsLibrary ? LibraryGrid : Carousel;
+        if (scope == Carousel && !Carousel.HasItems) { BrowseLibrary.Focus(); return; }
         if (scope == LibraryGrid && !LibraryGrid.HasItems) { LibrarySearch.Focus(); return; }
-        if (scope is ListBox lb && lb.SelectedItem is { } item && lb.ItemContainerGenerator.ContainerFromItem(item) is ListBoxItem c) c.Focus();
-        else scope.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+        if (scope is ListBox lb && lb.SelectedItem is { } item)
+        {
+            lb.ScrollIntoView(item);
+            lb.UpdateLayout();
+            if (lb.ItemContainerGenerator.ContainerFromItem(item) is ListBoxItem c && c.Focus()) return;
+        }
+        scope.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
     }
 
     // ---- Visuals: hero crossfade + selected tile scale (instant with Reduced motion) ----
     Duration Motion(int ms) => _vm.AppSettings.ReducedMotion ? new Duration(TimeSpan.Zero) : new Duration(TimeSpan.FromMilliseconds(ms));
 
 
+    // Sample the cached art only on selection changes. Every accent is lightened before
+    // use under dark text. The more saturated color is reserved for ambient lighting.
+    void LightFromArt(BitmapSource? art)
+    {
+        var accent = ArtworkPalette.Accent([]);
+        if (art is not null)
+        {
+            try
+            {
+                var thumbnail = new TransformedBitmap(art, new ScaleTransform(32d / art.PixelWidth, 18d / art.PixelHeight));
+                var pixels = new FormatConvertedBitmap(thumbnail, PixelFormats.Bgra32, null, 0);
+                int stride = pixels.PixelWidth * 4;
+                var data = new byte[stride * pixels.PixelHeight];
+                pixels.CopyPixels(data, stride, 0);
+                accent = ArtworkPalette.Accent(data);
+            }
+            catch (Exception e) when (e is ArgumentException or NotSupportedException or InvalidOperationException or COMException)
+            {
+                Serilog.Log.Debug(e, "Cannot sample artwork, keeping default accent");
+            }
+        }
+
+        static byte Light(byte value) => (byte)(118 + 137 * value / 255);
+        void Tint(Border element, Color target)
+        {
+            Color from = (element.Background as SolidColorBrush)?.Color ?? target;
+            var brush = new SolidColorBrush(target);
+            element.Background = brush;
+            if (!_vm.AppSettings.ReducedMotion)
+                brush.BeginAnimation(SolidColorBrush.ColorProperty, new ColorAnimation(from, target, Motion(380)));
+        }
+        Tint(AmbientGlow, Color.FromRgb(accent.R, accent.G, accent.B));
+        Tint(GameLight, Color.FromRgb(Light(accent.R), Light(accent.G), Light(accent.B)));
+        PlayButton.Background = Carousel.BorderBrush = GameLight.Background;
+    }
+
     void UpdateHero()
     {
         if (!_vm.IsHome) { MissingHero.Visibility = Visibility.Collapsed; return; }
         // Decode by the screen's physical height (1080, or 2160 on a 4K TV): wide art then fills the screen without upscaling.
         int px = Math.Clamp((int)(ActualHeight * VisualTreeHelper.GetDpi(this).DpiScaleY), 1080, 2160);
-        var src = Images.Convert(_vm.SelectedGame?.Hero, typeof(BitmapSource), "h" + px, System.Globalization.CultureInfo.InvariantCulture) as BitmapSource;
-        if (src is null && _vm.SelectedGame is { Cover: { } cover } tile && cover != tile.Hero)
+        var src = Images.Convert(_vm.HomeHasSelection ? _vm.SelectedGame?.Hero : null, typeof(BitmapSource), "h" + px, System.Globalization.CultureInfo.InvariantCulture) as BitmapSource;
+        if (src is null && _vm.HomeHasSelection && _vm.SelectedGame is { Cover: { } cover } tile && cover != tile.Hero)
             src = Images.Convert(cover, typeof(BitmapSource), "h" + px, System.Globalization.CultureInfo.InvariantCulture) as BitmapSource;
-        MissingHero.Visibility = src is null && _vm.SelectedGame is not null ? Visibility.Visible : Visibility.Collapsed;
+        MissingHero.Visibility = src is null && _vm.HomeHasSelection ? Visibility.Visible : Visibility.Collapsed;
         Serilog.Log.Debug("Hero {Path} -> {W}x{H}", _vm.SelectedGame?.Hero, src?.PixelWidth, src?.PixelHeight);
         var (show, hide) = _heroOnA ? (HeroB, HeroA) : (HeroA, HeroB);
         if (hide.Tag == src)
@@ -306,6 +356,7 @@ public partial class MainWindow : Window
         }
         _heroOnA = !_heroOnA;
         show.Tag = src;
+        LightFromArt(src);
         foreach (var img in show.Children.OfType<Image>()) img.Source = src;
         if (show.Children[1] is Image sharp)
         {
@@ -325,7 +376,7 @@ public partial class MainWindow : Window
             zoom.BeginAnimation(ScaleTransform.ScaleXProperty, anim);
             zoom.BeginAnimation(ScaleTransform.ScaleYProperty, anim);
         }
-        if (_vm.IsHome && HomeDetails.RenderTransform is TranslateTransform slide)   // title, buttons and cards glide in
+        if (_vm.IsHome && HomeDetails.RenderTransform is TranslateTransform slide)   // title and actions glide in
         {
             HomeDetails.BeginAnimation(OpacityProperty, new DoubleAnimation(0.4, 1.0, Motion(300)));   // from 40%: stays readable while scrolling fast
             slide.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(_vm.AppSettings.ReducedMotion ? 0 : 14, 0, Motion(300)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
@@ -574,15 +625,22 @@ public partial class MainWindow : Window
         bool up = key == Key.Up;
         bool In(UIElement scope) => scope == f || scope.IsAncestorOf(f);
         UIElement? target = null;
-        if (In(TopNav) || In(NavPower)) { if (up) return true; FocusFirst(); return true; }
+        if (In(TopNav) || In(NavPower))
+        {
+            if (up) return true;
+            if (_vm.IsHome && PlayButton.IsVisible) PlayButton.Focus();
+            else FocusFirst();
+            return true;
+        }
         if (_vm.IsSettings && In(DisplayMap))
             target = up ? CurrentNav() : FirstFocusable(DisplayActions) ?? FallbackToPrimary;
         else if (_vm.IsSettings && up && In(DisplayActions) && DisplayMap.SelectedItem is { } display)
             target = DisplayMap.ItemContainerGenerator.ContainerFromItem(display) as UIElement;
         else if (_vm.IsHome)
         {
-            if (In(Carousel)) target = up ? CurrentNav() : PlayButton.IsVisible ? PlayButton : null;
-            else if (In(PlayRow) && up) { FocusFirst(); return true; }
+            if (In(Carousel)) target = up && PlayButton.IsVisible ? PlayButton : null;
+            else if (up && (In(PlayRow) || In(BrowseLibrary))) target = CurrentNav();
+            else if (In(PlayRow)) { FocusFirst(); return true; }
         }
         else if (_vm.IsLibrary)
         {
@@ -596,6 +654,16 @@ public partial class MainWindow : Window
         if (target is null) return false;
         target.Focus();
         return true;
+    }
+
+    // ScrollIntoView can run before the virtualizing panel knows its viewport on startup
+    // or a monitor change. Logical scrolling counts full posters, including their margins.
+    void CarouselViewportChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (sender is not VirtualizingStackPanel panel || panel.ViewportWidth < 1) return;
+        int selected = Carousel.SelectedIndex;
+        if (selected >= 0 && (selected < panel.HorizontalOffset || selected >= panel.HorizontalOffset + panel.ViewportWidth))
+            panel.SetHorizontalOffset(Math.Max(0, selected - Math.Floor(panel.ViewportWidth / 2)));
     }
 
     /// <summary>Moves the carousel selection one tile, realizing and scrolling to off-screen tiles first
@@ -626,16 +694,24 @@ public partial class MainWindow : Window
         return null;
     }
 
-    void FitLibrary(Size size)
+    void FitShell(Size size)
     {
-        const double gap = 12, panelInsets = 42;
+        double scale = HubLayout.Scale(size.Width, size.Height);
+        var transform = (ScaleTransform)Shell.LayoutTransform;
+        transform.ScaleX = transform.ScaleY = scale;
+        size = new Size(size.Width / scale, size.Height / scale);
+        double poster = Math.Round(Math.Clamp(size.Height * 0.143, 86, 158));
+        Carousel.Resources["HomeTileWidth"] = poster;
+        Carousel.Resources["HomeTileHeight"] = poster * 1.5;
+        HomeDetails.Resources["TitleSize"] = Math.Round(Math.Clamp(size.Height * 0.098, 54, 112));
+        HomeDetails.Resources["TitleWidth"] = Math.Max(300, size.Width * 0.54);
+        HomeDetails.Resources["TitleHeight"] = Math.Clamp(size.Height * 0.18, 95, 204);
+
         double available = Math.Max(160, size.Width - 96);
-        double idealWidth = Math.Clamp(size.Height * 0.16, 116, 164);
-        int columns = Math.Max(1, (int)((available - panelInsets) / (idealWidth + gap)));
-        double width = Math.Floor((available - panelInsets) / columns - gap);
+        var tile = HubLayout.LibraryTile(available, size.Height);
         LibraryLayer.Width = available;
-        LibraryGrid.Resources["LibraryTileWidth"] = width;
-        LibraryGrid.Resources["LibraryTileHeight"] = Math.Round((width - 6) * 1.5) + 50;
+        LibraryGrid.Resources["LibraryTileWidth"] = tile.Width;
+        LibraryGrid.Resources["LibraryTileHeight"] = tile.Height;
         foreach (var filter in LibraryBar.Children.OfType<ComboBox>())
             filter.MinWidth = available < 1100 ? 105 : 140;
     }
@@ -680,7 +756,7 @@ public partial class MainWindow : Window
                 cb.Command?.Execute(cb.CommandParameter);
                 break;
             case Button b:
-                if (b.DataContext is DisplayItem di) _refocusDisplay = (di.Info.Identity.DevicePath, b.Command);   // list rebuilds: come back here
+                if (b.DataContext is DisplayItem di && di.Info.Identity.DevicePath is { } path) _refocusDisplay = (path, b.Command);   // list rebuilds: come back here
                 ((IInvokeProvider)new ButtonAutomationPeer(b)).Invoke();
                 break;
             case ComboBox c:

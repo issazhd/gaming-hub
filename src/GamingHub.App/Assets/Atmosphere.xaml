@@ -1,0 +1,297 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Both faces share a 40 x 40 artboard. The cut between them stays open at icon size. -->
+    <Geometry x:Key="HubMark">
+        M5,6.5 Q4.4,1 9.7,3.7 L35,17.3 Q39.8,20 35,22.7 L9.7,36.3
+        Q6.8,37.9 5.6,35.8 L17.2,23.1 Q18.8,21.4 21.1,20.6 L26,19
+        L10.2,15 Q7.3,14.3 6.6,11.8 Z
+    </Geometry>
+    <Geometry x:Key="HubMarkLight">
+        M5,14 Q6.3,16 9.2,16.8 L19.2,19.4 Q17.1,20.4 15.4,22.1 L5,33.3 Z
+    </Geometry>
+
+    <DrawingBrush x:Key="Atmosphere" Viewbox="0,0,1600,900" ViewboxUnits="Absolute" Stretch="Fill">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <!-- Graphite ground and the light scattered behind the fabric. -->
+                <GeometryDrawing Geometry="M0,0 H1600 V900 H0 Z">
+                    <GeometryDrawing.Brush>
+                        <RadialGradientBrush Center=".75,.29" GradientOrigin=".75,.29" RadiusX=".77" RadiusY=".91">
+                            <GradientStop Offset="0" Color="#22273D"/>
+                            <GradientStop Offset=".32" Color="#151B29"/>
+                            <GradientStop Offset=".72" Color="#0B0E14"/>
+                            <GradientStop Offset="1" Color="#08090D"/>
+                        </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M735,0 H1600 V900 H735 Z">
+                    <GeometryDrawing.Brush>
+                        <RadialGradientBrush Center=".9,.39" GradientOrigin=".9,.39" RadiusX=".87" RadiusY=".55">
+                            <GradientStop Offset="0" Color="#7033789A"/>
+                            <GradientStop Offset=".54" Color="#342B507A"/>
+                            <GradientStop Offset="1" Color="#002B507A"/>
+                        </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+
+                <!-- Distant lilac fold. -->
+                <GeometryDrawing Geometry="M503,926 C1020,660 795,454 1150,312 C1370,224 1451,277 1680,62
+                                           L1680,522 C1110,320 1090,799 503,926 Z">
+                    <GeometryDrawing.Brush>
+                        <RadialGradientBrush Center=".51,.37" GradientOrigin=".51,.37" RadiusX=".54" RadiusY=".36">
+                            <GradientStop Offset="0" Color="#996E65CC"/>
+                            <GradientStop Offset=".5" Color="#47494385"/>
+                            <GradientStop Offset="1" Color="#00494385"/>
+                        </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+
+                <!-- Loose strands above the distant fold, tightening at the blue lip. -->
+                <GeometryDrawing Geometry="
+                    M386,941 C953,729 656,462 1060,260 C1312,134 1460,282 1710,12
+                    M418,948 C965,702 705,461 1088,275 C1315,165 1478,274 1710,23
+                    M454,950 C995,674 750,461 1111,289 C1342,179 1475,280 1710,35
+                    M480,950 C1000,665 784,455 1140,304 C1359,211 1475,267 1710,49
+                    M490,950 C1007,662 817,454 1160,316 C1376,229 1490,275 1710,61
+                    M510,950 C1010,669 838,460 1176,327 C1392,242 1498,285 1710,74
+                    M524,950 C1016,678 856,467 1190,337 C1406,253 1508,297 1710,86
+                    M540,950 C1020,686 871,476 1203,347 C1419,263 1520,307 1710,95
+                    M554,950 C1025,693 881,485 1214,355 C1428,271 1531,318 1710,103
+                    M570,950 C1028,700 892,492 1224,362 C1438,278 1541,331 1710,109
+                    M590,954 C1032,708 903,501 1232,368 C1445,282 1551,345 1710,113">
+                    <GeometryDrawing.Pen>
+                        <Pen Thickness=".95">
+                            <Pen.Brush>
+                                <LinearGradientBrush StartPoint=".23,.82" EndPoint=".98,.17">
+                                    <GradientStop Offset="0" Color="#005993FA"/>
+                                    <GradientStop Offset=".28" Color="#333F6EC3"/>
+                                    <GradientStop Offset=".55" Color="#4E998AE9"/>
+                                    <GradientStop Offset=".83" Color="#236E82DA"/>
+                                    <GradientStop Offset="1" Color="#6695E9FF"/>
+                                </LinearGradientBrush>
+                            </Pen.Brush>
+                        </Pen>
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+
+                <!-- The far selvage climbs to the right. -->
+                <GeometryDrawing Geometry="M615,961 C1036,717 912,511 1240,374 C1452,285 1560,360 1710,117
+                                           V765 C1255,523 1150,638 615,961 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush MappingMode="Absolute" StartPoint="1450,285" EndPoint="1500,649">
+                            <GradientStop Offset="0" Color="#6EAACD"/>
+                            <GradientStop Offset=".14" Color="#425F97"/>
+                            <GradientStop Offset=".41" Color="#273959"/>
+                            <GradientStop Offset=".72" Color="#131A2A"/>
+                            <GradientStop Offset="1" Color="#0011141D"/>
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M615,961 C1036,717 912,511 1240,374 C1452,285 1560,360 1710,117
+                                           C1549,419 1441,349 1240,408 C928,500 1071,781 615,961 Z">
+                    <GeometryDrawing.Brush>
+                        <RadialGradientBrush Center=".76,.26" GradientOrigin=".76,.26" RadiusX=".4" RadiusY=".21">
+                            <GradientStop Offset="0" Color="#7643E5FF"/>
+                            <GradientStop Offset="1" Color="#005D90F5"/>
+                        </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M1240,374 C1452,285 1560,360 1710,117 C1558,371 1453,295 1240,374 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0" Color="#003595DF"/>
+                            <GradientStop Offset=".54" Color="#A7DDFBFF"/>
+                            <GradientStop Offset="1" Color="#0042BCD8"/>
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+
+                <GeometryDrawing Geometry="
+                    M1240,380 C1452,297 1560,369 1710,121
+                    M1240,385 C1450,308 1556,380 1710,126
+                    M1240,392 C1447,322 1553,395 1710,131
+                    M1240,400 C1445,338 1551,410 1710,137
+                    M1240,410 C1441,358 1549,430 1710,145
+                    M1240,422 C1435,381 1549,455 1710,155
+                    M1240,436 C1429,409 1548,482 1710,169
+                    M1240,452 C1423,440 1549,510 1710,188
+                    M1240,471 C1420,478 1559,545 1710,211
+                    M1240,494 C1418,519 1572,584 1710,241
+                    M1240,523 C1421,568 1581,625 1710,280
+                    M1240,557 C1433,627 1599,690 1710,335">
+                    <GeometryDrawing.Pen>
+                        <Pen Thickness="1">
+                            <Pen.Brush>
+                                <LinearGradientBrush StartPoint="0,.4" EndPoint="1,.4">
+                                    <GradientStop Offset="0" Color="#005171B5"/>
+                                    <GradientStop Offset=".3" Color="#2D4C8DCB"/>
+                                    <GradientStop Offset=".79" Color="#798CEAFF"/>
+                                    <GradientStop Offset="1" Color="#004471A4"/>
+                                </LinearGradientBrush>
+                            </Pen.Brush>
+                        </Pen>
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+
+                <!-- A reflected halo, just behind the turn. -->
+                <GeometryDrawing Geometry="M837,64 H1600 V900 H837 Z">
+                    <GeometryDrawing.Brush>
+                        <RadialGradientBrush Center=".59,.49" GradientOrigin=".59,.49" RadiusX=".41" RadiusY=".44">
+                            <GradientStop Offset="0" Color="#986965AC"/>
+                            <GradientStop Offset=".49" Color="#365256A6"/>
+                            <GradientStop Offset="1" Color="#00343767"/>
+                        </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+
+                <!-- Broad returning face, with a narrow pool of light at the turn. -->
+                <GeometryDrawing Geometry="M404,950 C865,789 1235,776 1318,528 C1390,313 1078,232 834,-75
+                                           H1620 C1236,214 1520,579 1160,950 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush MappingMode="Absolute" StartPoint="1060,500" EndPoint="1480,305">
+                            <GradientStop Offset="0" Color="#0017213D"/>
+                            <GradientStop Offset=".39" Color="#DF4864AB"/>
+                            <GradientStop Offset=".55" Color="#F521244A"/>
+                            <GradientStop Offset=".77" Color="#FE0C0F1D"/>
+                            <GradientStop Offset="1" Color="#C8243549"/>
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M404,950 C865,789 1235,776 1318,528 C1390,313 1078,232 834,-75
+                                           C1168,176 1434,253 1351,528 C1270,796 856,855 404,950 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint=".9,.1" EndPoint=".58,.94">
+                            <GradientStop Offset="0" Color="#45557699"/>
+                            <GradientStop Offset=".31" Color="#6092B3EA"/>
+                            <GradientStop Offset=".52" Color="#7C9984FF"/>
+                            <GradientStop Offset=".72" Color="#6A5388EA"/>
+                            <GradientStop Offset="1" Color="#004B7DC3"/>
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M404,950 C865,789 1235,776 1318,528 C1390,313 1078,232 834,-75
+                                           C1104,223 1401,309 1324,528 C1237,776 873,805 404,950 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint=".9,.09" EndPoint=".72,.9">
+                            <GradientStop Offset="0" Color="#005691C2"/>
+                            <GradientStop Offset=".36" Color="#86ACE1FF"/>
+                            <GradientStop Offset=".57" Color="#9ED9C9FF"/>
+                            <GradientStop Offset=".73" Color="#928FC7FF"/>
+                            <GradientStop Offset="1" Color="#004EAEFF"/>
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+
+                <!-- Grazing light disperses from violet to blue toward the hem. -->
+                <GeometryDrawing Geometry="M298,947 C783,775 1187,792 1281,524 C1367,279 953,258 634,-79
+                                           C1224,187 1435,284 1363,528 C1290,775 969,803 578,950 Z">
+                    <GeometryDrawing.Brush>
+                        <RadialGradientBrush MappingMode="Absolute" Center="1309,550" GradientOrigin="1309,550"
+                                             RadiusX="99" RadiusY="228">
+                            <GradientStop Offset="0" Color="#839384FD"/>
+                            <GradientStop Offset=".51" Color="#384D59D5"/>
+                            <GradientStop Offset="1" Color="#003B5CD2"/>
+                        </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M350,949 C817,784 1210,786 1299,526 C1378,295 1006,244 711,-79
+                                           C1137,214 1408,300 1335,528 C1256,775 903,795 449,950 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush MappingMode="Absolute" StartPoint="1125,237" EndPoint="1071,802">
+                            <GradientStop Offset="0" Color="#0061CBF1"/>
+                            <GradientStop Offset=".23" Color="#363898FF"/>
+                            <GradientStop Offset=".46" Color="#166C75F3"/>
+                            <GradientStop Offset=".78" Color="#57388AE9"/>
+                            <GradientStop Offset="1" Color="#005FCDF3"/>
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M420,944 C881,786 1238,777 1320,528 C1391,314 1078,232 834,-75
+                                           C1083,232 1395,313 1322,528 C1237,779 883,786 420,944 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="1,0" EndPoint="1,1">
+                            <GradientStop Offset="0" Color="#003CC9FF"/>
+                            <GradientStop Offset=".38" Color="#4997FCFF"/>
+                            <GradientStop Offset=".49" Color="#00B3A8FB"/>
+                            <GradientStop Offset=".63" Color="#6FDCC8FF"/>
+                            <GradientStop Offset=".78" Color="#C5A1ECFF"/>
+                            <GradientStop Offset="1" Color="#0060BAFF"/>
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+
+                <!-- Individual weft lines fan out over the near side. -->
+                <GeometryDrawing Geometry="
+                    M170,935 C718,737 1113,800 1221,520 C1317,271 804,301 420,-79
+                    M207,939 C733,749 1137,799 1239,521 C1331,271 849,286 482,-79
+                    M239,942 C748,760 1158,797 1255,522 C1345,267 887,275 538,-79
+                    M270,945 C765,769 1174,795 1269,523 C1357,271 922,266 588,-79
+                    M298,947 C783,775 1187,792 1281,524 C1367,279 953,258 634,-79
+                    M325,948 C800,780 1200,789 1291,525 C1373,287 981,250 675,-79
+                    M350,949 C817,784 1210,786 1299,526 C1378,295 1006,244 711,-79
+                    M369,950 C832,786 1218,783 1306,527 C1382,303 1029,239 744,-79
+                    M384,950 C845,788 1225,780 1311,527 C1385,307 1049,236 776,-79
+                    M396,950 C856,789 1231,778 1315,528 C1388,310 1065,234 805,-79">
+                    <GeometryDrawing.Pen>
+                        <Pen Thickness="1.1">
+                            <Pen.Brush>
+                                <LinearGradientBrush MappingMode="Absolute" StartPoint="700,760" EndPoint="1410,340">
+                                    <GradientStop Offset="0" Color="#003C5789"/>
+                                    <GradientStop Offset=".35" Color="#3E528BDF"/>
+                                    <GradientStop Offset=".66" Color="#769DAFFF"/>
+                                    <GradientStop Offset=".91" Color="#6BB39BFF"/>
+                                    <GradientStop Offset="1" Color="#3089BFFF"/>
+                                </LinearGradientBrush>
+                            </Pen.Brush>
+                        </Pen>
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="
+                    M408,950 C868,790 1240,776 1321,528 C1392,312 1087,229 850,-75
+                    M417,950 C880,791 1244,776 1325,528 C1398,309 1101,226 871,-75
+                    M430,950 C891,793 1250,775 1330,528 C1403,305 1118,220 898,-75
+                    M449,950 C903,795 1256,775 1335,528 C1408,300 1137,214 930,-75
+                    M472,950 C917,797 1263,775 1341,528 C1415,294 1157,208 966,-75
+                    M501,950 C932,799 1271,775 1348,528 C1421,288 1179,201 1007,-75
+                    M536,950 C949,801 1280,775 1355,528 C1427,283 1200,195 1054,-75
+                    M578,950 C969,803 1290,775 1363,528 C1435,284 1224,187 1106,-75
+                    M628,950 C992,805 1302,775 1372,528 C1440,288 1249,180 1164,-75
+                    M687,950 C1018,807 1314,775 1382,528 C1447,292 1274,173 1229,-75
+                    M756,950 C1049,809 1327,775 1393,528 C1455,296 1300,166 1302,-75
+                    M836,950 C1086,811 1340,775 1405,528 C1465,300 1327,159 1384,-75
+                    M928,950 C1130,813 1355,775 1418,528 C1475,305 1358,152 1477,-75
+                    M1034,950 C1182,815 1371,775 1432,528 C1486,309 1392,145 1581,-75
+                    M1155,950 C1241,817 1388,775 1447,528 C1500,315 1432,138 1696,-75">
+                    <GeometryDrawing.Pen>
+                        <Pen Thickness="1.15">
+                            <Pen.Brush>
+                                <LinearGradientBrush MappingMode="Absolute" StartPoint="1100,638" EndPoint="1490,450">
+                                    <GradientStop Offset="0" Color="#006AAAFC"/>
+                                    <GradientStop Offset=".23" Color="#707FB9FA"/>
+                                    <GradientStop Offset=".51" Color="#75D3C7FF"/>
+                                    <GradientStop Offset=".77" Color="#4EAC8EF7"/>
+                                    <GradientStop Offset="1" Color="#114F8AB8"/>
+                                </LinearGradientBrush>
+                            </Pen.Brush>
+                        </Pen>
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+
+                <!-- Hold the navigation, status row and footer in shadow. -->
+                <GeometryDrawing Geometry="M0,0 H1600 V900 H0 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#8508090D"/>
+                            <GradientStop Offset=".19" Color="#8008090D"/>
+                            <GradientStop Offset=".39" Color="#7F08090D"/>
+                            <GradientStop Offset=".59" Color="#7208090D"/>
+                            <GradientStop Offset=".84" Color="#8408090D"/>
+                            <GradientStop Offset="1" Color="#D008090D"/>
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+</ResourceDictionary>

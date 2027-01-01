@@ -4,40 +4,36 @@
         Title="Gaming Hub quick menu" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
         Background="{DynamicResource ShellBackground}" Foreground="{StaticResource Fg}" FontFamily="Segoe UI Variable Text, Segoe UI" UseLayoutRounding="True">
     <Window.Resources>
-        <LinearGradientBrush x:Key="ShellBackground" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#111111" Offset="0" />
-            <GradientStop Color="#303030" Offset="1" />
-        </LinearGradientBrush>
-        <SolidColorBrush x:Key="Accent" Color="#777777" />
-        <SolidColorBrush x:Key="HoverSurface" Color="#585858" />
-        <SolidColorBrush x:Key="PanelEdge" Color="#505050" />
         <SolidColorBrush x:Key="Ink" Color="#121212" />
 
-        <!-- Circular shortcut above its label -->
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
         <Style x:Key="TileButton" TargetType="Button">
             <Setter Property="Foreground" Value="{StaticResource Fg}" />
-            <Setter Property="Height" Value="62" />
-            <Setter Property="Margin" Value="5" />
+            <Setter Property="Height" Value="78" />
+            <Setter Property="Margin" Value="4" />
             <Setter Property="FontSize" Value="14" />
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="Transparent" Padding="2">
+                        <Border x:Name="well" Background="#1EFFFFFF" CornerRadius="18" Padding="2">
                             <StackPanel VerticalAlignment="Center">
-                                <Border x:Name="well" Width="36" Height="36" CornerRadius="18" Background="{StaticResource NeutralAction}" HorizontalAlignment="Center">
-                                    <TextBlock x:Name="glyph" Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                </Border>
-                                <ContentPresenter HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                <TextBlock x:Name="glyph" Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                           FontSize="23" HorizontalAlignment="Center" />
+                                <ContentPresenter HorizontalAlignment="Center" Margin="0,8,0,0" />
                             </StackPanel>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="well" Property="Background" Value="{StaticResource HoverSurface}" /></Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
                                 <Setter TargetName="well" Property="Background" Value="{StaticResource FocusHighlight}" />
-                                <Setter TargetName="glyph" Property="Foreground" Value="{StaticResource Ink}" />
+                                <Setter Property="Foreground" Value="{StaticResource Ink}" />
                             </Trigger>
-                            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.35" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.50" /></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -51,7 +47,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="b" Width="44" Height="44" CornerRadius="22" Background="{StaticResource NeutralAction}">
+                        <Border x:Name="b" Width="44" Height="44" CornerRadius="22" Background="{StaticResource Glass}">
                             <TextBlock Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -98,11 +94,11 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Slider">
                         <Grid Height="44" Background="Transparent">
-                            <Border x:Name="rail" Height="6" CornerRadius="3" Background="{StaticResource NeutralAction}" VerticalAlignment="Center" />
+                            <Border x:Name="rail" Height="8" CornerRadius="4" Background="#33FFFFFF" VerticalAlignment="Center" />
                             <Track x:Name="PART_Track" VerticalAlignment="Center">
                                 <Track.DecreaseRepeatButton>
                                     <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
-                                        <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="6" CornerRadius="3" Background="{StaticResource Accent}" /></ControlTemplate></RepeatButton.Template>
+                                        <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="8" CornerRadius="4" Background="{StaticResource Ice}" /></ControlTemplate></RepeatButton.Template>
                                     </RepeatButton>
                                 </Track.DecreaseRepeatButton>
                                 <Track.IncreaseRepeatButton>
@@ -114,7 +110,7 @@
                                     <Thumb>
                                         <Thumb.Template>
                                             <ControlTemplate TargetType="Thumb">
-                                                <Ellipse x:Name="e" Width="20" Height="20" Fill="#CFCFCF" />
+                                                <Ellipse x:Name="e" Width="20" Height="20" Fill="White" />
                                             </ControlTemplate>
                                         </Thumb.Template>
                                     </Thumb>
@@ -122,7 +118,7 @@
                             </Track>
                         </Grid>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="rail" Property="Background" Value="#888888" /></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="rail" Property="Background" Value="#7C89A4" /></Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -131,12 +127,18 @@
     </Window.Resources>
 
     <Grid x:Name="Backdrop">
-    <Border x:Name="OverlayCard" Background="#F5151515" CornerRadius="12"
+    <Border x:Name="OverlayCard" CornerRadius="24" Background="{StaticResource Sheet}"
             KeyboardNavigation.DirectionalNavigation="Contained" KeyboardNavigation.TabNavigation="Cycle">
-        <DockPanel Margin="20,18">
+        <DockPanel Margin="24,22">
             <!-- Header -->
-            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-                <TextBlock Text="{Binding Clock}" DockPanel.Dock="Right" Margin="12,0,0,0" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+                <TextBlock Text="{Binding Clock}" DockPanel.Dock="Right" Margin="12,0,0,0" FontSize="17" Foreground="{StaticResource Dim}" VerticalAlignment="Center" />
+                <Viewbox Width="29" Height="29" Margin="0,2,10,0">
+                    <Grid Width="40" Height="40">
+                        <Path Data="{StaticResource HubMark}" Fill="White" />
+                        <Path Data="{StaticResource HubMarkLight}" Fill="{StaticResource Ice}" />
+                    </Grid>
+                </Viewbox>
                 <TextBlock Text="Quick menu" FontSize="25" FontWeight="SemiBold" VerticalAlignment="Center" />
             </DockPanel>
 
@@ -162,21 +164,36 @@
 
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
             <StackPanel Margin="0,0,6,0">
-                <Border x:Name="SessionCard" Style="{StaticResource PanelSurface}" Background="#292929" BorderBrush="{StaticResource PanelEdge}" Padding="14,10" Margin="0,0,0,10">
-                    <StackPanel>
+                <Grid x:Name="SessionCard" Margin="0,0,0,18">
+                    <Border CornerRadius="18" Background="{StaticResource Atmosphere}" />
+                    <Border CornerRadius="18">
+                        <Border.Background>
+                            <ImageBrush x:Name="SessionArt" Stretch="UniformToFill" AlignmentY="Center" />
+                        </Border.Background>
+                    </Border>
+                    <Border CornerRadius="18">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0.25,1">
+                                <GradientStop Offset="0" Color="#880B0D14" />
+                                <GradientStop Offset="0.62" Color="#D10B0D14" />
+                                <GradientStop Offset="1" Color="#FA10121C" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <StackPanel Margin="16,16,16,14">
                         <DockPanel>
-                            <Border x:Name="CoverBox" DockPanel.Dock="Left" Width="34" Height="48" Margin="0,0,12,0" CornerRadius="4" Background="{StaticResource MissingArt}">
-                                <Border CornerRadius="4">
+                            <Border x:Name="CoverBox" DockPanel.Dock="Left" Width="52" Height="78" Margin="0,0,12,0" CornerRadius="7" Background="{StaticResource MissingArt}">
+                                <Border CornerRadius="7">
                                 <Border.Background><ImageBrush x:Name="Cover" Stretch="UniformToFill" /></Border.Background></Border>
                             </Border>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="StateText" Foreground="{StaticResource FocusHighlight}" FontSize="13" />
-                                <TextBlock x:Name="GameTitle" FontWeight="SemiBold" FontSize="21" TextWrapping="Wrap" />
+                                <TextBlock x:Name="StateText" Foreground="#E5E8F0" FontWeight="SemiBold" FontSize="14" />
+                                <TextBlock x:Name="GameTitle" FontWeight="Bold" FontSize="23" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="65" />
                             </StackPanel>
                         </DockPanel>
-                        <Border BorderBrush="{StaticResource PanelEdge}" BorderThickness="0,1,0,0" Margin="0,8,0,0" Padding="0,7,0,0">
+                        <Border BorderBrush="{StaticResource PanelEdge}" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,11,0,0">
                             <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="90" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="102" /><ColumnDefinition /></Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                                 <TextBlock Text="Sound output" FontSize="14" Foreground="{StaticResource Dim}" />
                                 <TextBlock Grid.Column="1" x:Name="OutputName" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
@@ -202,15 +219,15 @@
                         <TextBlock x:Name="StatusText" FontSize="14" Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,6,0,0" Visibility="Collapsed" />
                         <TextBlock Text="{Binding Toast}" Visibility="{Binding Toast, Converter={StaticResource NotNull}}" FontSize="15" TextWrapping="Wrap" Margin="0,6,0,0" />
                     </StackPanel>
-                </Border>
+                </Grid>
 
                 <!-- Volume -->
-                <TextBlock Text="Sound" FontSize="13" Foreground="{StaticResource Dim}" Margin="0,0,0,6" />
+                <TextBlock Text="Volume" Style="{StaticResource SectionLabel}" />
                 <DockPanel Margin="0,0,0,18">
-                    <Button x:Name="MuteButton" DockPanel.Dock="Left" Style="{StaticResource IconOnly}" Tag="&#xE767;" Click="ToggleMute" ToolTip="Mute" />
-                    <Button x:Name="OutputButton" DockPanel.Dock="Left" Style="{StaticResource IconOnly}" Tag="&#xE7F5;" Click="ToggleOutputs" ToolTip="Sound output" Margin="8,0,0,0" />
-                    <TextBlock x:Name="VolumeText" DockPanel.Dock="Right" FontSize="15" Width="56" TextAlignment="Right" VerticalAlignment="Center" />
-                    <Slider x:Name="VolumeSlider" Style="{StaticResource VolumeSlider}" Minimum="0" Maximum="100" SmallChange="5" LargeChange="10"
+                    <Button x:Name="MuteButton" AutomationProperties.Name="Mute or unmute" DockPanel.Dock="Left" Style="{StaticResource IconOnly}" Tag="&#xE767;" Click="ToggleMute" ToolTip="Mute" />
+                    <Button x:Name="OutputButton" AutomationProperties.Name="Change sound output" DockPanel.Dock="Left" Style="{StaticResource IconOnly}" Tag="&#xE7F5;" Click="ToggleOutputs" ToolTip="Sound output" Margin="8,0,0,0" />
+                    <TextBlock x:Name="VolumeText" DockPanel.Dock="Right" FontSize="16" FontWeight="SemiBold" Width="56" TextAlignment="Right" VerticalAlignment="Center" />
+                    <Slider x:Name="VolumeSlider" AutomationProperties.Name="Volume" Style="{StaticResource VolumeSlider}" Minimum="0" Maximum="100" SmallChange="5" LargeChange="10"
                             Margin="18,0,8,0" ValueChanged="VolumeChanged" />
                 </DockPanel>
 
@@ -222,8 +239,7 @@
 
 
                 <!-- Actions -->
-                <Border CornerRadius="24" Background="#12FFFFFF" Margin="0,0,0,12">
-                <UniformGrid Columns="3">
+                <UniformGrid Columns="3" Margin="-4,0,-4,16">
                     <Button Style="{StaticResource TileButton}" Tag="&#xE80F;" Content="Home" Click="GoToHub" />
                     <Button x:Name="GameAction" Style="{StaticResource TileButton}" Tag="&#xE768;" Content="Return to game" Click="OpenGameAction" />
                     <Button Style="{StaticResource TileButton}" Tag="&#xE713;" Content="Settings" Click="OpenSettings" />
@@ -231,12 +247,11 @@
                     <Button Style="{StaticResource TileButton}" Tag="&#xE921;" Content="Minimize" Click="MinimizeHub" />
                     <Button x:Name="CloseGameButton" Style="{StaticResource TileButton}" Tag="&#xE711;" Content="Close game" Click="CloseGame" />
                 </UniformGrid>
-                </Border>
 
                 <StackPanel x:Name="RecentList" Visibility="Collapsed" Margin="0,0,0,12" />
 
                 <!-- Screens -->
-                <TextBlock Text="Show Gaming Hub on" FontSize="13" Foreground="{StaticResource Dim}" Margin="0,0,0,8" />
+                <TextBlock Text="Show Gaming Hub on" Style="{StaticResource SectionLabel}" />
                 <WrapPanel x:Name="DisplayButtons" />
                 <StackPanel x:Name="SessionHelpers" Visibility="Collapsed" Margin="0,10,0,0">
                     <TextBlock x:Name="HelperTitle" Text="Start a controller helper for this session" />

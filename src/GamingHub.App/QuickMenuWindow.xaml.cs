@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Automation.Peers;
 using System.Windows.Automation.Provider;
 using System.Windows.Controls;
@@ -40,6 +40,9 @@ public partial class QuickMenuWindow : Window
         (_main, _vm, _games, _gameWindow) = (main, vm, games, gameWindow);
         InitializeComponent();
         DataContext = vm;
+        double pixelsPerDip = dpi / 96.0;
+        double scale = HubLayout.Scale(screen.Width / pixelsPerDip, screen.Height / pixelsPerDip);
+        Backdrop.LayoutTransform = new System.Windows.Media.ScaleTransform(scale, scale);
         _gamePid = GameWindows.WindowProcessId(gameWindow);
         _openingGame = !OverGame || games.RunningWindow == gameWindow ? games.Running : null;
         if (OverGame)
@@ -66,7 +69,7 @@ public partial class QuickMenuWindow : Window
         SourceInitialized += (_, _) =>
         {
             _hwnd = new WindowInteropHelper(this).Handle;
-            var width = Math.Min(screen.Width, (int)(480 * dpi / 96.0));
+            var width = Math.Min(screen.Width, (int)Math.Ceiling(480 * pixelsPerDip * scale));
             WindowPlacement.Move(_hwnd, OverGame ? screen : new PixelRect(screen.Right - width, screen.Y, width, screen.Height));
             if (OverGame)
                 HwndSource.FromHwnd(_hwnd)?.AddHook(OverlayDisplayChanged);
@@ -133,7 +136,10 @@ public partial class QuickMenuWindow : Window
         var images = (PathToImage)FindResource("Img");
         Cover.ImageSource = images.Convert(cover, typeof(System.Windows.Media.ImageSource), "160",
             System.Globalization.CultureInfo.InvariantCulture) as System.Windows.Media.ImageSource;
-        CoverBox.Visibility = playing || OverGame || selection is not null ? Visibility.Visible : Visibility.Collapsed;
+        var hero = playing ? _openingGame!.BackgroundPath : selection?.Hero;
+        SessionArt.ImageSource = images.Convert(hero, typeof(System.Windows.Media.ImageSource), "840",
+            System.Globalization.CultureInfo.InvariantCulture) as System.Windows.Media.ImageSource;
+        CoverBox.Visibility = Cover.ImageSource is not null ? Visibility.Visible : Visibility.Collapsed;
         var note = _closeArmed ? "Press Close game again to force it closed. Unsaved progress is lost." : _status ?? _pauseNote;
         StatusText.Text = note ?? "";
         StatusText.Visibility = note is null ? Visibility.Collapsed : Visibility.Visible;

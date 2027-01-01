@@ -14,21 +14,23 @@ Gaming Hub gives your Windows 11 x64 gaming PC a fullscreen, controller-first in
 
 To update, run the newer installer over your existing installation. Your library and settings are stored separately from the program files.
 
-Each release includes a SHA-256 checksum. To verify the download in PowerShell, run `Get-FileHash .\GamingHub-1.0.0-Setup.exe -Algorithm SHA256` from the download folder and compare the result with SHA256SUMS.txt.
+To verify the installer, download **SHA256SUMS.txt** from the same release. In PowerShell, run `Get-FileHash .\GamingHub-1.0.8-Setup.exe -Algorithm SHA256` using your downloaded file's name. Compare the hash with the one in **SHA256SUMS.txt**.
 
 To check for new releases, open **Settings → About → Check for updates**.
 
 ## Screenshots
 
-**Home** · Browse your pinned games with the DualSense.
+These screenshots use a sample library, play history and device readings.
 
-![Home carousel with Red Dead Redemption 2 selected](docs/screenshots/home.jpg)
+**Home** · Browse your pinned games with the DualSense. The Play button and background lighting pick up colors from each game's artwork.
 
-**Library** · Search, filter, and launch games from the cover grid.
+![Home carousel with Alan Wake 2 selected](docs/screenshots/home.jpg)
+
+**Library** · Search, filter, and launch games from a cover grid that adapts to your screen.
 
 ![Library showing game covers, search, and filters](docs/screenshots/library.jpg)
 
-**PS Quick Menu** · Press PS to bring up game, sound, controller, and display controls.
+**PS Quick Menu** · Press PS to see the selected game, sound output and both controller batteries together. Adjust the volume or switch displays from the same panel.
 
 ![PS Quick Menu open alongside the Home screen](docs/screenshots/ps-quick-menu.jpg)
 

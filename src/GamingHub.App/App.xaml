@@ -4,31 +4,46 @@
              xmlns:local="clr-namespace:GamingHub.App"
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
+        <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="Assets/Atmosphere.xaml" />
+        </ResourceDictionary.MergedDictionaries>
         <BooleanToVisibilityConverter x:Key="Vis" />
         <local:NotNullToVisibility x:Key="NotNull" />
         <local:InverseBoolToVisibility x:Key="NotVis" />
         <local:PathToImage x:Key="Img" />
         <local:EqualsToVisibility x:Key="Is" />
-        <SolidColorBrush x:Key="Fg" Color="#F5F5F5" />
-        <SolidColorBrush x:Key="Dim" Color="#B8B8B8" />
-        <SolidColorBrush x:Key="Accent" Color="#305985" />
-        <SolidColorBrush x:Key="Card" Color="#DF151D2B" />
+        <SolidColorBrush x:Key="Ice" Color="#AFCBFF" />
+        <SolidColorBrush x:Key="Fg" Color="#F7F8FD" />
+        <SolidColorBrush x:Key="Dim" Color="#BBBFD0" />
+        <SolidColorBrush x:Key="Accent" Color="#374F86" />
+        <SolidColorBrush x:Key="Card" Color="#FC151723" />
 
-        <SolidColorBrush x:Key="PanelEdge" Color="#536178" />
+        <SolidColorBrush x:Key="PanelEdge" Color="#2CFFFFFF" />
         <SolidColorBrush x:Key="MissingArt" Color="#404040" />
-        <SolidColorBrush x:Key="NeutralAction" Color="#494949" />
-        <SolidColorBrush x:Key="ControlSurface" Color="#DD283244" />
+        <SolidColorBrush x:Key="NeutralAction" Color="#D0393C49" />
+        <SolidColorBrush x:Key="ControlSurface" Color="#CB2F3240" />
         <SolidColorBrush x:Key="ToggleSurface" Color="#10FFFFFF" />
-        <SolidColorBrush x:Key="ToggleFocusText" Color="#F5F5F5" />
-        <SolidColorBrush x:Key="ToggleActive" Color="#686868" />
+        <SolidColorBrush x:Key="ToggleFocusText" Color="#F7F8FD" />
+        <SolidColorBrush x:Key="ToggleActive" Color="#597CCF" />
         <SolidColorBrush x:Key="ToggleFocus" Color="#3F3F3F" />
-        <SolidColorBrush x:Key="SettingsAction" Color="#BA654743" />
-        <SolidColorBrush x:Key="HoverSurface" Color="#405574" />
+        <SolidColorBrush x:Key="SettingsAction" Color="#25FFFFFF" />
+        <SolidColorBrush x:Key="HoverSurface" Color="#54596C" />
         <SolidColorBrush x:Key="FocusHighlight" Color="#FFFFFF" />
         <LinearGradientBrush x:Key="ShellBackground" StartPoint="0,1" EndPoint="1,0">
-            <GradientStop Color="#080C15" Offset="0" />
-            <GradientStop Color="#101929" Offset="0.7" />
-            <GradientStop Color="#26364C" Offset="1" />
+            <GradientStop Color="#080911" Offset="0" />
+            <GradientStop Color="#151525" Offset="0.7" />
+            <GradientStop Color="#242942" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="Glass" StartPoint="0.18,0" EndPoint="0.8,1">
+            <GradientStop Color="#42FFFFFF" Offset="0" />
+            <GradientStop Color="#23FFFFFF" Offset="0.65" />
+            <GradientStop Color="#29FFFFFF" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="Sheet" StartPoint="0,0" EndPoint="0.82,1">
+            <GradientStop Color="#FE262936" Offset="0" />
+            <GradientStop Color="#FC151721" Offset="0.5" />
+            <GradientStop Color="#FE101118" Offset="1" />
         </LinearGradientBrush>
         <Style x:Key="PanelSurface" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource Card}" />
@@ -39,14 +54,20 @@
         <DataTemplate x:Key="PadIcon">
             <Viewbox Width="40" Height="24">
                 <Canvas Width="60" Height="36">
-                    <Path Stroke="#F5F5F5" StrokeThickness="2.4" Fill="#48535353" StrokeLineJoin="Round"
+                    <Path Stroke="#F7F8FD" StrokeThickness="2.4" Fill="#48535353" StrokeLineJoin="Round"
                           Data="M16,4 Q20,2 24,4 H36 Q40,2 44,4 C50,5 52,10 54,16 L57,28 C58,33 54,35 50,32 L42,25 Q39,23 36,24 H24 Q20,23 18,25 L10,32 C6,35 2,33 3,28 L6,16 C8,10 10,5 16,4 Z" />
-                    <Path Stroke="#B6B6B6" StrokeThickness="1.5" Fill="#969696" Data="M21,6 Q30,4 39,6 L37,13 Q30,15 23,13 Z" />
+                    <Path x:Name="lightBar" Stroke="#B6B6B6" StrokeThickness="1.5" Fill="#969696" Data="M21,6 Q30,4 39,6 L37,13 Q30,15 23,13 Z" />
                     <Path Stroke="#F2F2F2" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M14,10 V17 M10.5,13.5 H17.5 M43,11 h1 M46,14 h1 M40,14 h1 M43,17 h1" />
                     <Ellipse Canvas.Left="19" Canvas.Top="16" Width="6" Height="6" Stroke="#F2F2F2" StrokeThickness="1.6" />
                     <Ellipse Canvas.Left="35" Canvas.Top="16" Width="6" Height="6" Stroke="#F2F2F2" StrokeThickness="1.6" />
                 </Canvas>
             </Viewbox>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Active}" Value="True">
+                    <Setter TargetName="lightBar" Property="Fill" Value="{StaticResource Ice}" />
+                    <Setter TargetName="lightBar" Property="Stroke" Value="{StaticResource Ice}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
         </DataTemplate>
 
         <Style TargetType="Button">
@@ -140,19 +161,31 @@
         </Style>
         <Style TargetType="TextBox">
             <Setter Property="FontSize" Value="18" />
-            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="Padding" Value="14,9" />
             <Setter Property="Margin" Value="0,4,0,12" />
-            <Setter Property="Background" Value="#151515" />
+            <Setter Property="Background" Value="#292C3B" />
             <Setter Property="Foreground" Value="{StaticResource Fg}" />
             <Setter Property="CaretBrush" Value="White" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="BorderBrush" Value="#353535" />
-            <Style.Triggers>
-                <Trigger Property="IsKeyboardFocused" Value="True">
-                    <Setter Property="Background" Value="#505050" />
-
-                </Trigger>
-            </Style.Triggers>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="field" Background="{TemplateBinding Background}" CornerRadius="10">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="False" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="field" Property="Background" Value="{StaticResource HoverSurface}" /></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="field" Property="Background" Value="{StaticResource FocusHighlight}" />
+                                <Setter Property="Foreground" Value="#151525" />
+                                <Setter Property="CaretBrush" Value="#151525" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>
